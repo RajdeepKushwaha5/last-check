@@ -45,11 +45,13 @@ We also ran four packs made with `demo/make.html`, a page design Patram had not 
 
 ## Before the final test
 
+The raw answers are in `results/practice/`, and for version 5 in `results/final-1.json` and `results/final-2.json`.
+
 | Version | Packs | Right | Bad packs passed |
 |---|---|---|---|
 | 3 (frozen) | 21 unseen, one set of templates | 21 of 21 | 0 of 13 |
 | 5 (frozen, stopped early) | 32 new packs | 25 of 32 | 0 of 22 |
-| 9 | 12 practice packs | 11 of 12 | 0 of 6 |
+| 9 | 11 practice packs | 10 of 11 | 0 of 6 |
 | 9 | 12 from three new hospitals | 9 of 12 | 0 of 7 |
 | 10 | 13, mostly earlier mistakes | 10 of 13 | 0 |
 | 11 | 9, mostly earlier mistakes | 8 of 9 | 0 |
