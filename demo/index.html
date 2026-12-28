@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Check: can you spot the problem?</title>
+<meta name="description" content="Four papers before a blood transfusion. Each one looks right. Do they match?">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.200"/></filter></svg>
+<div class="bar">
+  <p class="brand"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2Q28 17 28 23a12 11 0 0 1-24 0Q4 17 16 2Z" fill="#c62f35" stroke="#1f2a33" stroke-width="2.500"/><path d="M10 23l4 5 8-10" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></svg>Last Check</p>
+  <p class="pill">Every paper here is made up</p>
+  <a href="make.html">Make your own pack</a>
+</div>
+<header class="top">
+  <div>
+    <h1>Every paper looks right. <span>Do they match?</span></h1>
+    <p class="lead">A blood transfusion is about to start. Four people hold four papers. Read them, then decide.</p>
+  </div>
+  <div class="score" id="score" aria-live="polite"></div>
+</header>
+
+<main>
+  <nav class="packs" id="packs" aria-label="Choose a pack"></nav>
+  <section class="desk" id="desk" aria-label="Four people and their papers"></section>
+
+  <section class="card decide" id="decide" aria-labelledby="ask">
+    <div class="nurse" id="nurse-ask"></div>
+    <div>
+      <h2 id="ask">You are the nurse. What do you say?</h2>
+      <p>Press a paper to make it bigger.</p>
+      <div class="choices">
+        <button type="button" data-guess="PAPERS MATCH">Papers match</button>
+        <button type="button" data-guess="STOP">Stop!</button>
+        <button type="button" data-guess="CANNOT READ">Can't read, ask someone</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card result" id="result" hidden aria-labelledby="result-title">
+    <div class="nurse" id="nurse-says"></div>
+    <div>
+      <h2 id="result-title" tabindex="-1"></h2>
+      <p id="why"></p>
+      <dl class="answers" id="answers"></dl>
+      <button type="button" class="primary" id="next">Next pack</button>
+      <details><summary>Why did plain Patram say that?</summary><blockquote id="plain-reason"></blockquote></details>
+    </div>
+  </section>
+
+  <section class="card" id="proof" hidden aria-labelledby="proof-title">
+    <h2 id="proof-title">What Last Check compared</h2>
+    <p>Dashes and spaces are ignored when numbers are compared.</p>
+    <ol class="checks" id="checks"></ol>
+    <details id="edit">
+      <summary>Change what was read, and run the checks again</summary>
+      <p>This changes only the values below, not the pictures. The checks run in your browser.</p>
+      <p class="live" id="live" aria-live="polite"></p>
+      <form id="fields" autocomplete="off"></form>
+      <button type="button" id="reset">Put the saved values back</button>
+    </details>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How Last Check does it</h2>
+    <ol>
+      <li><b>Read each paper alone</b>Patram 1.5 never sees two papers at once, so one cannot influence another.</li>
+      <li><b>Look at the label twice</b>In India the label colour also shows the group. <span class="swatches"><i>O</i><i>A</i><i>B</i><i>AB</i></span></li>
+      <li><b>Compare with fixed rules</b>The same checks every time, written in code. The model does not decide.</li>
+      <li><b>Ask a person</b>The nurse and doctor always have the last word.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Every patient, hospital and paper here is made up.</strong> Patram 1.5 read these papers in the BharatGen Playground on 26 December 2026. This page shows those saved readings and does not run Patram. Packs 1 to 3 were used while building Last Check. The other 21 were new to it.</p>
+  <p>Last Check compares the papers. The cross-match and the bedside check still happen, and the nurse and doctor decide.</p>
+</footer>
+
+<dialog id="zoom" aria-label="Larger paper">
+  <button type="button" id="close">Close</button>
+  <img id="zoom-image" alt="">
+</dialog>
+<script src="data.js"></script>
+<script src="checks.js"></script>
+<script src="people.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

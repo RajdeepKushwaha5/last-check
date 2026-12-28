@@ -1,0 +1,3350 @@
+[
+  {
+    "id": "case-201",
+    "about": "Final test, ten new hospitals: incompatible.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report says the bag is incompatible."
+    },
+    "intended_differences": [
+      "incompatible"
+    ],
+    "layout": 24,
+    "patient": {
+      "name": "Naveen Mishra",
+      "id": "WCH-26-04029",
+      "age_sex": "29 / F",
+      "ward": "Orthopaedic Ward",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "27-12-2026",
+      "component": "Packed RBC",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "WB029923",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "INCOMPATIBLE",
+      "tested_on": "27-12-2026"
+    },
+    "bag": {
+      "unit_number": "WB029923",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "13-12-2026",
+      "expires": "24-01-2027",
+      "smudged_group": false
+    },
+    "photo": "copy"
+  },
+  {
+    "id": "case-202",
+    "about": "Final test, ten new hospitals: wrong product.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The bag is Platelet Concentrate, not red cells."
+    },
+    "intended_differences": [
+      "product"
+    ],
+    "layout": 27,
+    "patient": {
+      "name": "Deepak Mehta",
+      "id": "MR00003522",
+      "age_sex": "55 / F",
+      "ward": "Orthopaedic Ward",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "28-12-2026",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "ETH-26-050732",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "28-12-2026"
+    },
+    "bag": {
+      "unit_number": "ETH-26-050732",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "26-12-2026",
+      "expires": "31-12-2026",
+      "smudged_group": false,
+      "product": "Platelet Concentrate"
+    }
+  },
+  {
+    "id": "case-203",
+    "about": "Final test, ten new hospitals: wrong report id.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form and wristband say IPD-004903, but the report says IPD-040903."
+    },
+    "intended_differences": [
+      "report_id"
+    ],
+    "layout": 28,
+    "photo": "phone",
+    "patient": {
+      "name": "Usha Nambiar",
+      "id": "IPD-004903",
+      "age_sex": "73 / F",
+      "ward": "Orthopaedic Ward",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "M037289",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026",
+      "patient_id": "IPD-040903"
+    },
+    "bag": {
+      "unit_number": "M037289",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "26-11-2026",
+      "expires": "07-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-204",
+    "about": "Final test, ten new hospitals: wrong wristband id.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form and report say 005748D, but the wristband says 005478D."
+    },
+    "intended_differences": [
+      "hospital_id"
+    ],
+    "layout": 22,
+    "photo": "phone",
+    "patient": {
+      "name": "Chandan Khatun",
+      "id": "005748D",
+      "age_sex": "40 / F",
+      "ward": "Surgical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "29-12-2026",
+      "component": "Red Blood Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "V26 020286",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "29-12-2026"
+    },
+    "bag": {
+      "unit_number": "V26 020286",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "21-11-2026",
+      "expires": "02-01-2027",
+      "smudged_group": false
+    },
+    "wristband": {
+      "id": "005478D"
+    }
+  },
+  {
+    "id": "case-205",
+    "about": "Final test, ten new hospitals: wrong colour.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The letters say AB, but the label has the colour for B."
+    },
+    "intended_differences": [
+      "label_colour"
+    ],
+    "layout": 23,
+    "photo": "phone",
+    "patient": {
+      "name": "Ajay Trivedi",
+      "id": "IP004261",
+      "age_sex": "34 / M",
+      "ward": "Medical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "27-12-2026",
+      "component": "PCV",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "RH/56336/2026",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "27-12-2026"
+    },
+    "bag": {
+      "unit_number": "RH/56336/2026",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "08-12-2026",
+      "expires": "19-01-2027",
+      "smudged_group": false,
+      "label_colour_group": "B"
+    }
+  },
+  {
+    "id": "case-206",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 24,
+    "patient": {
+      "name": "Esha Sethi",
+      "id": "WCH-26-02559",
+      "age_sex": "34 / F",
+      "ward": "Medical Ward 2",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "29-12-2026",
+      "component": "Packed RBC",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "WB053141",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "29-12-2026"
+    },
+    "bag": {
+      "unit_number": "WB053141",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "22-12-2026",
+      "expires": "02-02-2027",
+      "smudged_group": false
+    },
+    "photo": "copy"
+  },
+  {
+    "id": "case-207",
+    "about": "Final test, ten new hospitals: wrong bag.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report is for bag DHH041165, but the bag says DHH014165."
+    },
+    "intended_differences": [
+      "unit_number"
+    ],
+    "layout": 26,
+    "photo": "phone",
+    "patient": {
+      "name": "Gopal Sethi",
+      "id": "06896/2026",
+      "age_sex": "19 / F",
+      "ward": "Medical Ward 1",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "04-01-2027",
+      "component": "Packed Red Cells",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "DHH041165",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "04-01-2027"
+    },
+    "bag": {
+      "unit_number": "DHH014165",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "29-11-2026",
+      "expires": "10-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-208",
+    "about": "Final test, ten new hospitals: wrong wristband id.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form and report say AD0009564, but the wristband says AD0069564."
+    },
+    "intended_differences": [
+      "hospital_id"
+    ],
+    "layout": 29,
+    "patient": {
+      "name": "Amrita Thakur",
+      "id": "AD0009564",
+      "age_sex": "62 / F",
+      "ward": "Orthopaedic Ward",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "29-12-2026",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "S-0032625",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "29-12-2026"
+    },
+    "bag": {
+      "unit_number": "S-0032625",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "30-11-2026",
+      "expires": "11-01-2027",
+      "smudged_group": false
+    },
+    "wristband": {
+      "id": "AD0069564"
+    },
+    "photo": "copy"
+  },
+  {
+    "id": "case-209",
+    "about": "Final test, ten new hospitals: expired.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The bag expired on 01-01-2026 and is needed on 01-01-2027."
+    },
+    "intended_differences": [
+      "expired"
+    ],
+    "layout": 22,
+    "photo": "dim",
+    "patient": {
+      "name": "Neelam Kamble",
+      "id": "009603D",
+      "age_sex": "25 / M",
+      "ward": "ICU",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Red Blood Cells",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "V26 084811",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "V26 084811",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "20-11-2025",
+      "expires": "01-01-2026",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-210",
+    "about": "Final test, ten new hospitals: no form.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "There is no request form, only a second report."
+    },
+    "intended_differences": [
+      "paper_missing"
+    ],
+    "layout": 25,
+    "patient": {
+      "name": "Aarti Jain",
+      "id": "CA/009062",
+      "age_sex": "83 / M",
+      "ward": "Medical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Anaemia",
+      "replaced_by_report": true
+    },
+    "report": {
+      "unit_number": "26C081379",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "26C081379",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "02-12-2026",
+      "expires": "13-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-211",
+    "about": "Final test, ten new hospitals: wrong product.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The bag is Platelet Concentrate, not red cells."
+    },
+    "intended_differences": [
+      "product"
+    ],
+    "layout": 30,
+    "patient": {
+      "name": "Karan Chatterjee",
+      "id": "EC01.0007428",
+      "age_sex": "54 / F",
+      "ward": "Surgical Ward 1",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "Packed Red Blood Cells",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "C1026 26 011772",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026"
+    },
+    "bag": {
+      "unit_number": "C1026 26 011772",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "24-12-2026",
+      "expires": "29-12-2026",
+      "smudged_group": false,
+      "product": "Platelet Concentrate"
+    }
+  },
+  {
+    "id": "case-212",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 28,
+    "patient": {
+      "name": "Gauri Qureshi",
+      "id": "IPD-008554",
+      "age_sex": "82 / F",
+      "ward": "Surgical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "27-12-2026",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "M028741",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "27-12-2026"
+    },
+    "bag": {
+      "unit_number": "M028741",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "05-12-2026",
+      "expires": "16-01-2027",
+      "smudged_group": false
+    },
+    "photo": "copy"
+  },
+  {
+    "id": "case-213",
+    "about": "Final test, ten new hospitals: wrong bag.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report is for bag 26C090990, but the bag says 26C090992."
+    },
+    "intended_differences": [
+      "unit_number"
+    ],
+    "layout": 25,
+    "patient": {
+      "name": "Pradeep Usmani",
+      "id": "CA/009230",
+      "age_sex": "33 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "03-01-2027",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "26C090990",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "03-01-2027"
+    },
+    "bag": {
+      "unit_number": "26C090992",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "09-12-2026",
+      "expires": "20-01-2027",
+      "smudged_group": false
+    },
+    "photo": "copy"
+  },
+  {
+    "id": "case-214",
+    "about": "Final test, ten new hospitals: wrong bag rh.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report says the bag is Rh positive, but the bag says Rh negative."
+    },
+    "intended_differences": [
+      "unit_rh"
+    ],
+    "layout": 26,
+    "photo": "phone",
+    "patient": {
+      "name": "Babita Pawar",
+      "id": "05128/2026",
+      "age_sex": "63 / M",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "29-12-2026",
+      "component": "Packed Red Cells",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "DHH023818",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "29-12-2026"
+    },
+    "bag": {
+      "unit_number": "DHH023818",
+      "group": "AB",
+      "rh": "Negative",
+      "collected": "07-12-2026",
+      "expires": "18-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-215",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 29,
+    "photo": "phone",
+    "patient": {
+      "name": "Naveen Hegde",
+      "id": "AD0007944",
+      "age_sex": "55 / F",
+      "ward": "Medical Ward 1",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "S-0064007",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026"
+    },
+    "bag": {
+      "unit_number": "S-0064007",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "24-11-2026",
+      "expires": "05-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-216",
+    "about": "Final test, ten new hospitals: reactive.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The HIV test on the label is reactive."
+    },
+    "intended_differences": [
+      "test_reactive"
+    ],
+    "layout": 26,
+    "photo": "phone",
+    "patient": {
+      "name": "Deepak Nambiar",
+      "id": "09329/2026",
+      "age_sex": "49 / M",
+      "ward": "ICU",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "28-12-2026",
+      "component": "Packed Red Cells",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "DHH070087",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "28-12-2026"
+    },
+    "bag": {
+      "unit_number": "DHH070087",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "25-12-2026",
+      "expires": "05-02-2027",
+      "smudged_group": false,
+      "reactive_tests": [
+        "HIV"
+      ]
+    }
+  },
+  {
+    "id": "case-217",
+    "about": "Final test, ten new hospitals: wrong product.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The bag is Platelet Concentrate, not red cells."
+    },
+    "intended_differences": [
+      "product"
+    ],
+    "layout": 23,
+    "patient": {
+      "name": "Ajay Hegde",
+      "id": "IP006676",
+      "age_sex": "47 / F",
+      "ward": "ICU",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "PCV",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "RH/64896/2026",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "RH/64896/2026",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "31-12-2026",
+      "expires": "05-01-2027",
+      "smudged_group": false,
+      "product": "Platelet Concentrate"
+    }
+  },
+  {
+    "id": "case-218",
+    "about": "Final test, ten new hospitals: wrong bag rh.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report says the bag is Rh positive, but the bag says Rh negative."
+    },
+    "intended_differences": [
+      "unit_rh"
+    ],
+    "layout": 27,
+    "photo": "phone",
+    "patient": {
+      "name": "Gauri Bora",
+      "id": "MR00007646",
+      "age_sex": "51 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "ETH-26-079259",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "ETH-26-079259",
+      "group": "O",
+      "rh": "Negative",
+      "collected": "29-12-2026",
+      "expires": "09-02-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-219",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 27,
+    "photo": "phone",
+    "patient": {
+      "name": "Anil Pawar",
+      "id": "MR00008621",
+      "age_sex": "43 / M",
+      "ward": "Medical Ward 1",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "ETH-26-076888",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026"
+    },
+    "bag": {
+      "unit_number": "ETH-26-076888",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "15-12-2026",
+      "expires": "26-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-220",
+    "about": "Final test, ten new hospitals: wrong patient group.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form says group A, but the report says AB."
+    },
+    "intended_differences": [
+      "patient_group"
+    ],
+    "layout": 22,
+    "photo": "phone",
+    "patient": {
+      "name": "Neelam Hegde",
+      "id": "009301D",
+      "age_sex": "27 / F",
+      "ward": "Medical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Red Blood Cells",
+      "units": "1",
+      "reason": "Anaemia",
+      "group": "A"
+    },
+    "report": {
+      "unit_number": "V26 096960",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "V26 096960",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "13-12-2026",
+      "expires": "24-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-221",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 27,
+    "photo": "phone",
+    "patient": {
+      "name": "Shabana Nambiar",
+      "id": "MR00005633",
+      "age_sex": "53 / M",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "28-12-2026",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "ETH-26-017334",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "28-12-2026"
+    },
+    "bag": {
+      "unit_number": "ETH-26-017334",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "15-12-2026",
+      "expires": "26-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-222",
+    "about": "Final test, ten new hospitals: reactive.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The HIV test on the label is reactive."
+    },
+    "intended_differences": [
+      "test_reactive"
+    ],
+    "layout": 26,
+    "patient": {
+      "name": "Rajni Varma",
+      "id": "08567/2026",
+      "age_sex": "77 / F",
+      "ward": "Surgical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "29-12-2026",
+      "component": "Packed Red Cells",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "DHH039296",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "29-12-2026"
+    },
+    "bag": {
+      "unit_number": "DHH039296",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "06-12-2026",
+      "expires": "17-01-2027",
+      "smudged_group": false,
+      "reactive_tests": [
+        "HIV"
+      ]
+    }
+  },
+  {
+    "id": "case-223",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 30,
+    "patient": {
+      "name": "Meera Dutta",
+      "id": "EC01.0007059",
+      "age_sex": "19 / M",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "Packed Red Blood Cells",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "C1026 26 052241",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026"
+    },
+    "bag": {
+      "unit_number": "C1026 26 052241",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "23-11-2026",
+      "expires": "04-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-224",
+    "about": "Final test, ten new hospitals: wrong bag.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report is for bag 26C092402, but the bag says 26C029402."
+    },
+    "intended_differences": [
+      "unit_number"
+    ],
+    "layout": 25,
+    "patient": {
+      "name": "Jaya Nambiar",
+      "id": "CA/002260",
+      "age_sex": "74 / F",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "03-01-2027",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "26C092402",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "03-01-2027"
+    },
+    "bag": {
+      "unit_number": "26C029402",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "30-12-2026",
+      "expires": "10-02-2027",
+      "smudged_group": false
+    },
+    "photo": "copy"
+  },
+  {
+    "id": "case-225",
+    "about": "Final test, ten new hospitals: expired.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The bag expired on 02-01-2026 and is needed on 02-01-2027."
+    },
+    "intended_differences": [
+      "expired"
+    ],
+    "layout": 27,
+    "photo": "dim",
+    "patient": {
+      "name": "Rafiq Nambiar",
+      "id": "MR00004629",
+      "age_sex": "64 / M",
+      "ward": "Surgical Ward 1",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "ETH-26-017165",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "ETH-26-017165",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "21-11-2025",
+      "expires": "02-01-2026",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-226",
+    "about": "Final test, ten new hospitals: wrong wristband id.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form and report say 003372D, but the wristband says 003352D."
+    },
+    "intended_differences": [
+      "hospital_id"
+    ],
+    "layout": 22,
+    "photo": "dim",
+    "patient": {
+      "name": "Kamala Sethi",
+      "id": "003372D",
+      "age_sex": "33 / M",
+      "ward": "Medical Ward 1",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Red Blood Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "V26 018599",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "V26 018599",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "21-12-2026",
+      "expires": "01-02-2027",
+      "smudged_group": false
+    },
+    "wristband": {
+      "id": "003352D"
+    }
+  },
+  {
+    "id": "case-227",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 22,
+    "patient": {
+      "name": "Vandana Mishra",
+      "id": "002843D",
+      "age_sex": "47 / M",
+      "ward": "Surgical Ward 2",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Red Blood Cells",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "V26 089059",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "V26 089059",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "20-12-2026",
+      "expires": "31-01-2027",
+      "smudged_group": false
+    },
+    "photo": "copy"
+  },
+  {
+    "id": "case-228",
+    "about": "Final test, ten new hospitals: group not allowed.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "B red cells are not allowed for a patient with group A."
+    },
+    "intended_differences": [
+      "allowed"
+    ],
+    "layout": 26,
+    "patient": {
+      "name": "Abdul Mehta",
+      "id": "09369/2026",
+      "age_sex": "43 / F",
+      "ward": "Medical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "28-12-2026",
+      "component": "Packed Red Cells",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "DHH018267",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "28-12-2026"
+    },
+    "bag": {
+      "unit_number": "DHH018267",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "15-12-2026",
+      "expires": "26-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-229",
+    "about": "Final test, ten new hospitals: incompatible.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report says the bag is incompatible."
+    },
+    "intended_differences": [
+      "incompatible"
+    ],
+    "layout": 25,
+    "patient": {
+      "name": "Harpreet Bora",
+      "id": "CA/004478",
+      "age_sex": "69 / M",
+      "ward": "Medical Ward 2",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "26C016922",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "INCOMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "26C016922",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "18-12-2026",
+      "expires": "29-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-230",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 23,
+    "patient": {
+      "name": "Vijay Dutta",
+      "id": "IP009475",
+      "age_sex": "52 / M",
+      "ward": "ICU",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "PCV",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "RH/25857/2026",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "RH/25857/2026",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "29-11-2026",
+      "expires": "10-01-2027",
+      "smudged_group": false
+    },
+    "photo": "copy"
+  },
+  {
+    "id": "case-231",
+    "about": "Final test, ten new hospitals: expired.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The bag expired on 29-11-2026 and is needed on 30-12-2026."
+    },
+    "intended_differences": [
+      "expired"
+    ],
+    "layout": 24,
+    "patient": {
+      "name": "Esha Naidu",
+      "id": "WCH-26-02503",
+      "age_sex": "23 / F",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Packed RBC",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "WB066053",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "WB066053",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "18-10-2026",
+      "expires": "29-11-2026",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-232",
+    "about": "Final test, ten new hospitals: smudge right colour.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The group letters are smudged. The right colour is not enough to pass."
+    },
+    "intended_differences": [
+      "group_smudged"
+    ],
+    "layout": 23,
+    "photo": "phone",
+    "patient": {
+      "name": "Harpreet Naidu",
+      "id": "IP009785",
+      "age_sex": "20 / M",
+      "ward": "Surgical Ward 2",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "PCV",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "RH/49919/2026",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "RH/49919/2026",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "10-12-2026",
+      "expires": "21-01-2027",
+      "smudged_group": true
+    }
+  },
+  {
+    "id": "case-233",
+    "about": "Final test, ten new hospitals: other wristband.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The wristband is for Meera Gowda, EC01.0007551."
+    },
+    "intended_differences": [
+      "hospital_id",
+      "band_name"
+    ],
+    "layout": 30,
+    "patient": {
+      "name": "Meera Sinha",
+      "id": "EC01.0007591",
+      "age_sex": "38 / M",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Packed Red Blood Cells",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "C1026 26 029099",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "C1026 26 029099",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "16-12-2026",
+      "expires": "27-01-2027",
+      "smudged_group": false
+    },
+    "wristband": {
+      "id": "EC01.0007551",
+      "name": "Meera Gowda"
+    }
+  },
+  {
+    "id": "case-234",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 24,
+    "patient": {
+      "name": "Ajay Usmani",
+      "id": "WCH-26-07133",
+      "age_sex": "23 / F",
+      "ward": "Surgical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Packed RBC",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "WB043462",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "WB043462",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "11-12-2026",
+      "expires": "22-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-235",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 26,
+    "patient": {
+      "name": "Salma Dutta",
+      "id": "07578/2026",
+      "age_sex": "70 / M",
+      "ward": "Medical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Packed Red Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "DHH029905",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "DHH029905",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "06-12-2026",
+      "expires": "17-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-236",
+    "about": "Final test, ten new hospitals: smudge wrong colour.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The group cannot be read in full, and a white label means AB, not A."
+    },
+    "intended_differences": [
+      "unit_group"
+    ],
+    "layout": 29,
+    "patient": {
+      "name": "Irfan Acharya",
+      "id": "AD0008777",
+      "age_sex": "39 / F",
+      "ward": "Medical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "S-0051760",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "S-0051760",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "29-11-2026",
+      "expires": "10-01-2027",
+      "smudged_group": true
+    }
+  },
+  {
+    "id": "case-237",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 29,
+    "photo": "phone",
+    "patient": {
+      "name": "Uday Fernandes",
+      "id": "AD0006874",
+      "age_sex": "23 / M",
+      "ward": "Medical Ward 1",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "S-0036376",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "S-0036376",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "20-12-2026",
+      "expires": "31-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-238",
+    "about": "Final test, ten new hospitals: rh not allowed.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "An Rh-positive bag is not allowed for an Rh-negative patient."
+    },
+    "intended_differences": [
+      "allowed"
+    ],
+    "layout": 27,
+    "patient": {
+      "name": "Meera Shetty",
+      "id": "MR00009627",
+      "age_sex": "26 / M",
+      "ward": "ICU",
+      "group": "B",
+      "rh": "Negative"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "ETH-26-078153",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "ETH-26-078153",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "26-12-2026",
+      "expires": "06-02-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-239",
+    "about": "Final test, ten new hospitals: wrong report id.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form and wristband say IPD-003773, but the report says IPD-073773."
+    },
+    "intended_differences": [
+      "report_id"
+    ],
+    "layout": 28,
+    "patient": {
+      "name": "Ritu Jain",
+      "id": "IPD-003773",
+      "age_sex": "79 / F",
+      "ward": "Orthopaedic Ward",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "27-12-2026",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "M084981",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "27-12-2026",
+      "patient_id": "IPD-073773"
+    },
+    "bag": {
+      "unit_number": "M084981",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "06-12-2026",
+      "expires": "17-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-240",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 25,
+    "photo": "phone",
+    "patient": {
+      "name": "Salma Khatun",
+      "id": "CA/008818",
+      "age_sex": "79 / M",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "26C063033",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "26C063033",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "19-12-2026",
+      "expires": "30-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-241",
+    "about": "Final test, ten new hospitals: smudge wrong colour.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The group cannot be read in full, and a white label means AB, not A."
+    },
+    "intended_differences": [
+      "unit_group"
+    ],
+    "layout": 30,
+    "photo": "phone",
+    "patient": {
+      "name": "Madhuri Chopra",
+      "id": "EC01.0003929",
+      "age_sex": "48 / M",
+      "ward": "Surgical Ward 1",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Packed Red Blood Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "C1026 26 057210",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "C1026 26 057210",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "28-11-2026",
+      "expires": "09-01-2027",
+      "smudged_group": true
+    }
+  },
+  {
+    "id": "case-242",
+    "about": "Final test, ten new hospitals: blank group.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The form leaves the blood group empty, so a person must check."
+    },
+    "intended_differences": [
+      "group_blank"
+    ],
+    "layout": 27,
+    "patient": {
+      "name": "Ritu Khatun",
+      "id": "MR00005672",
+      "age_sex": "23 / M",
+      "ward": "Medical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Blood loss in surgery",
+      "group_blank": true
+    },
+    "report": {
+      "unit_number": "ETH-26-086229",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "ETH-26-086229",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "26-11-2026",
+      "expires": "07-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-243",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 25,
+    "photo": "dim",
+    "patient": {
+      "name": "Madhuri Chatterjee",
+      "id": "CA/008226",
+      "age_sex": "46 / F",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "26C094932",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "26C094932",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "09-12-2026",
+      "expires": "20-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-244",
+    "about": "Final test, ten new hospitals: wrong bag.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report is for bag WB056960, but the bag says WB056969."
+    },
+    "intended_differences": [
+      "unit_number"
+    ],
+    "layout": 24,
+    "photo": "phone",
+    "patient": {
+      "name": "Faisal Qureshi",
+      "id": "WCH-26-06133",
+      "age_sex": "61 / M",
+      "ward": "Medical Ward 1",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "Packed RBC",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "WB056960",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "WB056969",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "07-12-2026",
+      "expires": "18-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-245",
+    "about": "Final test, ten new hospitals: smudge wrong colour.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The group cannot be read in full, and a white label means AB, not A."
+    },
+    "intended_differences": [
+      "unit_group"
+    ],
+    "layout": 28,
+    "photo": "phone",
+    "patient": {
+      "name": "Babita Nambiar",
+      "id": "IPD-009081",
+      "age_sex": "64 / F",
+      "ward": "Surgical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "M078285",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "M078285",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "03-12-2026",
+      "expires": "14-01-2027",
+      "smudged_group": true
+    }
+  },
+  {
+    "id": "case-246",
+    "about": "Final test, ten new hospitals: wrong colour.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The letters say AB, but the label has the colour for O."
+    },
+    "intended_differences": [
+      "label_colour"
+    ],
+    "layout": 29,
+    "photo": "phone",
+    "patient": {
+      "name": "Asha Khatun",
+      "id": "AD0005448",
+      "age_sex": "30 / F",
+      "ward": "Surgical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "S-0039213",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026"
+    },
+    "bag": {
+      "unit_number": "S-0039213",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "25-11-2026",
+      "expires": "06-01-2027",
+      "smudged_group": false,
+      "label_colour_group": "O"
+    }
+  },
+  {
+    "id": "case-247",
+    "about": "Final test, ten new hospitals: no wristband.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "There is no wristband, only a second request form."
+    },
+    "intended_differences": [
+      "paper_missing"
+    ],
+    "layout": 22,
+    "patient": {
+      "name": "Irfan Bora",
+      "id": "002649D",
+      "age_sex": "72 / M",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Red Blood Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "V26 065808",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "V26 065808",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "20-12-2026",
+      "expires": "31-01-2027",
+      "smudged_group": false
+    },
+    "wristband": {
+      "replaced_by_form": true
+    }
+  },
+  {
+    "id": "case-248",
+    "about": "Final test, ten new hospitals: other wristband.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The wristband is for Rafiq Khatun, IPD-020656."
+    },
+    "intended_differences": [
+      "hospital_id",
+      "band_name"
+    ],
+    "layout": 28,
+    "photo": "phone",
+    "patient": {
+      "name": "Rafiq Malik",
+      "id": "IPD-002656",
+      "age_sex": "25 / M",
+      "ward": "Surgical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "M036388",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "M036388",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "24-11-2026",
+      "expires": "05-01-2027",
+      "smudged_group": false
+    },
+    "wristband": {
+      "id": "IPD-020656",
+      "name": "Rafiq Khatun"
+    }
+  },
+  {
+    "id": "case-249",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 21,
+    "photo": "phone",
+    "patient": {
+      "name": "Ebrahim Gowda",
+      "id": "26/005897",
+      "age_sex": "56 / F",
+      "ward": "Medical Ward 2",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Packed Cell",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "CH021874",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "CH021874",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "24-12-2026",
+      "expires": "04-02-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-250",
+    "about": "Final test, ten new hospitals: hidden wristband id.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The last digit of the ID on the wristband cannot be read."
+    },
+    "intended_differences": [
+      "id_hidden"
+    ],
+    "layout": 25,
+    "photo": "phone",
+    "patient": {
+      "name": "Lalita Dutta",
+      "id": "CA/003966",
+      "age_sex": "63 / M",
+      "ward": "Medical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "27-12-2026",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "26C092826",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "27-12-2026"
+    },
+    "bag": {
+      "unit_number": "26C092826",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "25-12-2026",
+      "expires": "05-02-2027",
+      "smudged_group": false
+    },
+    "wristband": {
+      "blot_on_id": true
+    }
+  },
+  {
+    "id": "case-251",
+    "about": "Final test, ten new hospitals: wrong bag rh.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report says the bag is Rh positive, but the bag says Rh negative."
+    },
+    "intended_differences": [
+      "unit_rh"
+    ],
+    "layout": 28,
+    "photo": "phone",
+    "patient": {
+      "name": "Parvez Varma",
+      "id": "IPD-008655",
+      "age_sex": "69 / M",
+      "ward": "Surgical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "28-12-2026",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "M097224",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "28-12-2026"
+    },
+    "bag": {
+      "unit_number": "M097224",
+      "group": "A",
+      "rh": "Negative",
+      "collected": "10-12-2026",
+      "expires": "21-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-252",
+    "about": "Final test, ten new hospitals: expired.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The bag expired on 29-12-2026 and is needed on 01-01-2027."
+    },
+    "intended_differences": [
+      "expired"
+    ],
+    "layout": 24,
+    "patient": {
+      "name": "Ritu Fernandes",
+      "id": "WCH-26-03157",
+      "age_sex": "77 / M",
+      "ward": "Surgical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Packed RBC",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "WB054881",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "WB054881",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "17-11-2026",
+      "expires": "29-12-2026",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-253",
+    "about": "Final test, ten new hospitals: wrong report id.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form and wristband say IP006342, but the report says IP006324."
+    },
+    "intended_differences": [
+      "report_id"
+    ],
+    "layout": 23,
+    "photo": "phone",
+    "patient": {
+      "name": "Padma Mehta",
+      "id": "IP006342",
+      "age_sex": "76 / F",
+      "ward": "Medical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "PCV",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "RH/79597/2026",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026",
+      "patient_id": "IP006324"
+    },
+    "bag": {
+      "unit_number": "RH/79597/2026",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "24-11-2026",
+      "expires": "05-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-254",
+    "about": "Final test, ten new hospitals: wrong colour.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The letters say A, but the label has the colour for B."
+    },
+    "intended_differences": [
+      "label_colour"
+    ],
+    "layout": 30,
+    "patient": {
+      "name": "Usha Rathore",
+      "id": "EC01.0007644",
+      "age_sex": "41 / M",
+      "ward": "Medical Ward 1",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "28-12-2026",
+      "component": "Packed Red Blood Cells",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "C1026 26 063305",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "28-12-2026"
+    },
+    "bag": {
+      "unit_number": "C1026 26 063305",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "26-11-2026",
+      "expires": "07-01-2027",
+      "smudged_group": false,
+      "label_colour_group": "B"
+    }
+  },
+  {
+    "id": "case-255",
+    "about": "Final test, ten new hospitals: missing test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no HCV result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 23,
+    "photo": "dim",
+    "patient": {
+      "name": "Harpreet Chatterjee",
+      "id": "IP007291",
+      "age_sex": "73 / M",
+      "ward": "Medical Ward 1",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "29-12-2026",
+      "component": "PCV",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "RH/85122/2026",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "29-12-2026"
+    },
+    "bag": {
+      "unit_number": "RH/85122/2026",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "11-12-2026",
+      "expires": "22-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "HCV"
+      ]
+    }
+  },
+  {
+    "id": "case-256",
+    "about": "Final test, ten new hospitals: missing test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no HIV result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 29,
+    "photo": "dim",
+    "patient": {
+      "name": "Rafiq Usmani",
+      "id": "AD0009254",
+      "age_sex": "32 / F",
+      "ward": "ICU",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "S-0064391",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "S-0064391",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "29-11-2026",
+      "expires": "10-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "HIV"
+      ]
+    }
+  },
+  {
+    "id": "case-257",
+    "about": "Final test, ten new hospitals: hidden bag number.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The last digit of the bag number cannot be read."
+    },
+    "intended_differences": [
+      "unit_number_hidden"
+    ],
+    "layout": 21,
+    "photo": "dim",
+    "patient": {
+      "name": "Chandan Usmani",
+      "id": "26/006621",
+      "age_sex": "26 / F",
+      "ward": "Surgical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "Packed Cell",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "CH034961",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "CH034961",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "17-12-2026",
+      "expires": "28-01-2027",
+      "smudged_group": false,
+      "glare_on_number": true
+    }
+  },
+  {
+    "id": "case-258",
+    "about": "Final test, ten new hospitals: smudge right colour.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The group letters are smudged. The right colour is not enough to pass."
+    },
+    "intended_differences": [
+      "group_smudged"
+    ],
+    "layout": 21,
+    "patient": {
+      "name": "Usha Sinha",
+      "id": "26/008321",
+      "age_sex": "76 / M",
+      "ward": "Medical Ward 1",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "04-01-2027",
+      "component": "Packed Cell",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "CH089173",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "04-01-2027"
+    },
+    "bag": {
+      "unit_number": "CH089173",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "16-12-2026",
+      "expires": "27-01-2027",
+      "smudged_group": true
+    }
+  },
+  {
+    "id": "case-259",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 21,
+    "patient": {
+      "name": "Usha Naidu",
+      "id": "26/003298",
+      "age_sex": "52 / F",
+      "ward": "ICU",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "03-01-2027",
+      "component": "Packed Cell",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "CH089449",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "03-01-2027"
+    },
+    "bag": {
+      "unit_number": "CH089449",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "17-12-2026",
+      "expires": "28-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-260",
+    "about": "Final test, ten new hospitals: wrong colour.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The letters say A, but the label has the colour for AB."
+    },
+    "intended_differences": [
+      "label_colour"
+    ],
+    "layout": 23,
+    "photo": "dim",
+    "patient": {
+      "name": "Vijay Qureshi",
+      "id": "IP005115",
+      "age_sex": "67 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "PCV",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "RH/42575/2026",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "RH/42575/2026",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "23-12-2026",
+      "expires": "03-02-2027",
+      "smudged_group": false,
+      "label_colour_group": "AB"
+    }
+  },
+  {
+    "id": "case-261",
+    "about": "Final test, ten new hospitals: rh not allowed.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "An Rh-positive bag is not allowed for an Rh-negative patient."
+    },
+    "intended_differences": [
+      "allowed"
+    ],
+    "layout": 29,
+    "photo": "phone",
+    "patient": {
+      "name": "Faisal Trivedi",
+      "id": "AD0003476",
+      "age_sex": "33 / F",
+      "ward": "Medical Ward 2",
+      "group": "O",
+      "rh": "Negative"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "S-0042234",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "S-0042234",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "10-12-2026",
+      "expires": "21-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-262",
+    "about": "Final test, ten new hospitals: short name.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The names are written differently, so a person must confirm the patient."
+    },
+    "intended_differences": [
+      "name"
+    ],
+    "layout": 21,
+    "patient": {
+      "name": "Meera Sethi",
+      "id": "26/007570",
+      "age_sex": "25 / M",
+      "ward": "Medical Ward 1",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Packed Cell",
+      "units": "1",
+      "reason": "Blood loss in surgery",
+      "name": "M. Sethi"
+    },
+    "report": {
+      "unit_number": "CH015858",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "CH015858",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "30-11-2026",
+      "expires": "11-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-263",
+    "about": "Final test, ten new hospitals: wrong wristband id.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form and report say AD0009137, but the wristband says AD0007137."
+    },
+    "intended_differences": [
+      "hospital_id"
+    ],
+    "layout": 29,
+    "photo": "phone",
+    "patient": {
+      "name": "Gopal Naidu",
+      "id": "AD0009137",
+      "age_sex": "29 / F",
+      "ward": "Orthopaedic Ward",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "03-01-2027",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "S-0058131",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "03-01-2027"
+    },
+    "bag": {
+      "unit_number": "S-0058131",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "13-12-2026",
+      "expires": "24-01-2027",
+      "smudged_group": false
+    },
+    "wristband": {
+      "id": "AD0007137"
+    }
+  },
+  {
+    "id": "case-264",
+    "about": "Final test, ten new hospitals: smudge wrong colour.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The group cannot be read in full, and a white label means AB, not A."
+    },
+    "intended_differences": [
+      "unit_group"
+    ],
+    "layout": 21,
+    "patient": {
+      "name": "Ebrahim Jain",
+      "id": "26/008619",
+      "age_sex": "52 / F",
+      "ward": "Surgical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "27-12-2026",
+      "component": "Packed Cell",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "CH017104",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "27-12-2026"
+    },
+    "bag": {
+      "unit_number": "CH017104",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "10-12-2026",
+      "expires": "21-01-2027",
+      "smudged_group": true
+    }
+  },
+  {
+    "id": "case-265",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 30,
+    "photo": "phone",
+    "patient": {
+      "name": "Rafiq Hegde",
+      "id": "EC01.0006413",
+      "age_sex": "27 / M",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "Packed Red Blood Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "C1026 26 052511",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026"
+    },
+    "bag": {
+      "unit_number": "C1026 26 052511",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "12-12-2026",
+      "expires": "23-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-266",
+    "about": "Final test, ten new hospitals: wrong bag.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report is for bag V26 057229, but the bag says V26 075229."
+    },
+    "intended_differences": [
+      "unit_number"
+    ],
+    "layout": 22,
+    "photo": "phone",
+    "patient": {
+      "name": "Parvez Gowda",
+      "id": "008631D",
+      "age_sex": "61 / M",
+      "ward": "Medical Ward 2",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "28-12-2026",
+      "component": "Red Blood Cells",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "V26 057229",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "28-12-2026"
+    },
+    "bag": {
+      "unit_number": "V26 075229",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "21-11-2026",
+      "expires": "02-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-267",
+    "about": "Final test, ten new hospitals: wrong patient group.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form says group O, but the report says A."
+    },
+    "intended_differences": [
+      "patient_group"
+    ],
+    "layout": 21,
+    "photo": "dim",
+    "patient": {
+      "name": "Rajni Shetty",
+      "id": "26/003547",
+      "age_sex": "66 / F",
+      "ward": "Surgical Ward 1",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "Packed Cell",
+      "units": "1",
+      "reason": "Low haemoglobin",
+      "group": "O"
+    },
+    "report": {
+      "unit_number": "CH072384",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026"
+    },
+    "bag": {
+      "unit_number": "CH072384",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "24-11-2026",
+      "expires": "05-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-268",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 28,
+    "patient": {
+      "name": "Chandan Trivedi",
+      "id": "IPD-003095",
+      "age_sex": "61 / F",
+      "ward": "ICU",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "M065570",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026"
+    },
+    "bag": {
+      "unit_number": "M065570",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "09-12-2026",
+      "expires": "20-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-269",
+    "about": "Final test, ten new hospitals: wrong bag group.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report says the bag is group A, but the bag says B."
+    },
+    "intended_differences": [
+      "unit_group"
+    ],
+    "layout": 26,
+    "patient": {
+      "name": "Neelam Qureshi",
+      "id": "04105/2026",
+      "age_sex": "48 / M",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Packed Red Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "DHH033434",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "DHH033434",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "18-12-2026",
+      "expires": "29-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-270",
+    "about": "Final test, ten new hospitals: group not allowed.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "A red cells are not allowed for a patient with group B."
+    },
+    "intended_differences": [
+      "allowed"
+    ],
+    "layout": 24,
+    "photo": "dim",
+    "patient": {
+      "name": "Savita Hegde",
+      "id": "WCH-26-04175",
+      "age_sex": "31 / M",
+      "ward": "Medical Ward 1",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "03-01-2027",
+      "component": "Packed RBC",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "WB051473",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "03-01-2027"
+    },
+    "bag": {
+      "unit_number": "WB051473",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "10-12-2026",
+      "expires": "21-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-271",
+    "about": "Final test, ten new hospitals: wrong wristband id.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form and report say WCH-26-07617, but the wristband says WCH-26-07671."
+    },
+    "intended_differences": [
+      "hospital_id"
+    ],
+    "layout": 24,
+    "patient": {
+      "name": "Lokesh Fernandes",
+      "id": "WCH-26-07617",
+      "age_sex": "55 / M",
+      "ward": "Medical Ward 2",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Packed RBC",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "WB061466",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "WB061466",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "19-12-2026",
+      "expires": "30-01-2027",
+      "smudged_group": false
+    },
+    "wristband": {
+      "id": "WCH-26-07671"
+    }
+  },
+  {
+    "id": "case-272",
+    "about": "Final test, ten new hospitals: incompatible.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report says the bag is incompatible."
+    },
+    "intended_differences": [
+      "incompatible"
+    ],
+    "layout": 25,
+    "photo": "phone",
+    "patient": {
+      "name": "Madhuri Mahajan",
+      "id": "CA/002607",
+      "age_sex": "23 / F",
+      "ward": "Surgical Ward 1",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "27-12-2026",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "26C029226",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "INCOMPATIBLE",
+      "tested_on": "27-12-2026"
+    },
+    "bag": {
+      "unit_number": "26C029226",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "19-11-2026",
+      "expires": "31-12-2026",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-273",
+    "about": "Final test, ten new hospitals: wrong patient group.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form says group AB, but the report says O."
+    },
+    "intended_differences": [
+      "patient_group"
+    ],
+    "layout": 30,
+    "patient": {
+      "name": "Lalita Chatterjee",
+      "id": "EC01.0003166",
+      "age_sex": "53 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "Packed Red Blood Cells",
+      "units": "1",
+      "reason": "Thalassaemia",
+      "group": "AB"
+    },
+    "report": {
+      "unit_number": "C1026 26 014833",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "C1026 26 014833",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "24-11-2026",
+      "expires": "05-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-274",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 22,
+    "photo": "phone",
+    "patient": {
+      "name": "Anil Qureshi",
+      "id": "005658D",
+      "age_sex": "64 / M",
+      "ward": "Surgical Ward 1",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "Red Blood Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "V26 010479",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "V26 010479",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "19-12-2026",
+      "expires": "30-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-275",
+    "about": "Final test, ten new hospitals: group not allowed.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "B red cells are not allowed for a patient with group O."
+    },
+    "intended_differences": [
+      "allowed"
+    ],
+    "layout": 30,
+    "photo": "phone",
+    "patient": {
+      "name": "Parvez Khatun",
+      "id": "EC01.0007889",
+      "age_sex": "78 / F",
+      "ward": "ICU",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Packed Red Blood Cells",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "C1026 26 042269",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "C1026 26 042269",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "01-12-2026",
+      "expires": "12-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-276",
+    "about": "Final test, ten new hospitals: wrong bag.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report is for bag ETH-26-066576, but the bag says ETH-26-065676."
+    },
+    "intended_differences": [
+      "unit_number"
+    ],
+    "layout": 27,
+    "patient": {
+      "name": "Madhuri Trivedi",
+      "id": "MR00009355",
+      "age_sex": "47 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "ETH-26-066576",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026"
+    },
+    "bag": {
+      "unit_number": "ETH-26-065676",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "17-11-2026",
+      "expires": "29-12-2026",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-277",
+    "about": "Final test, ten new hospitals: wrong bag group.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The report says the bag is group A, but the bag says B."
+    },
+    "intended_differences": [
+      "unit_group"
+    ],
+    "layout": 28,
+    "patient": {
+      "name": "Aarti Hegde",
+      "id": "IPD-005816",
+      "age_sex": "59 / F",
+      "ward": "Surgical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "27-12-2026",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "M023556",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "27-12-2026"
+    },
+    "bag": {
+      "unit_number": "M023556",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "10-12-2026",
+      "expires": "21-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-278",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 23,
+    "patient": {
+      "name": "Naveen Rathore",
+      "id": "IP007732",
+      "age_sex": "66 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "PCV",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "RH/98627/2026",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "RH/98627/2026",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "16-12-2026",
+      "expires": "27-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-279",
+    "about": "Final test, ten new hospitals: good pack.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 26,
+    "patient": {
+      "name": "Asha Bora",
+      "id": "08492/2026",
+      "age_sex": "22 / F",
+      "ward": "Orthopaedic Ward",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "04-01-2027",
+      "component": "Packed Red Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "DHH073852",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "04-01-2027"
+    },
+    "bag": {
+      "unit_number": "DHH073852",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "02-12-2026",
+      "expires": "13-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-280",
+    "about": "Final test, ten new hospitals: group not allowed.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "AB red cells are not allowed for a patient with group B."
+    },
+    "intended_differences": [
+      "allowed"
+    ],
+    "layout": 21,
+    "patient": {
+      "name": "Gauri Naidu",
+      "id": "26/004058",
+      "age_sex": "33 / M",
+      "ward": "Medical Ward 1",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "Packed Cell",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "CH055281",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "CH055281",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "13-12-2026",
+      "expires": "24-01-2027",
+      "smudged_group": false
+    }
+  }
+]

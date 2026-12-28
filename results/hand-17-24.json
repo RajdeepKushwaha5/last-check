@@ -1,0 +1,2458 @@
+[
+  {
+    "run": 1,
+    "file": "case-17.pdf",
+    "status": "needs_review",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "1",
+          "label": "All four papers are here equals true",
+          "status": "pass",
+          "detail": "All four papers are here is true."
+        },
+        {
+          "id": "2a",
+          "label": "Read the request form: hospital_id matches Read the cross-match report: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the cross-match report: hospital_id agree: EDH261034."
+        },
+        {
+          "id": "2b",
+          "label": "Read the request form: hospital_id matches Read the wristband: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the wristband: hospital_id agree: EDH261034."
+        },
+        {
+          "id": "2c",
+          "label": "Read the request form: name matches Read the cross-match report: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the cross-match report: name agree: Vikram Chauhan."
+        },
+        {
+          "id": "2d",
+          "label": "Read the request form: name matches Read the wristband: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the wristband: name agree: Vikram Chauhan."
+        },
+        {
+          "id": "3a",
+          "label": "Same bag number on the report and the bag equals true",
+          "status": "pass",
+          "detail": "Same bag number on the report and the bag is true."
+        },
+        {
+          "id": "3b",
+          "label": "Read the cross-match report: unit_number matches Read the bag label: unit_number",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_number and Read the bag label: unit_number agree: EDH26044836."
+        },
+        {
+          "id": "4a",
+          "label": "Patient's group is the same on the request and report equals true",
+          "status": "pass",
+          "detail": "Patient's group is the same on the request and report is true."
+        },
+        {
+          "id": "4b",
+          "label": "Read the cross-match report: unit_group matches Read the bag label: unit_group",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_group and Read the bag label: unit_group agree: B."
+        },
+        {
+          "id": "4c",
+          "label": "Read the cross-match report: unit_rh matches Read the bag label: unit_rh",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_rh and Read the bag label: unit_rh agree: Positive."
+        },
+        {
+          "id": "5a",
+          "label": "Group shown by the label colour: worked out",
+          "status": "pass",
+          "detail": "Group shown by the label colour was read: B."
+        },
+        {
+          "id": "5b",
+          "label": "Label colour fits the group on the bag and the report equals true",
+          "status": "pass",
+          "detail": "Label colour fits the group on the bag and the report is true."
+        },
+        {
+          "id": "5c",
+          "label": "Blood group letters are not smudged equals true",
+          "status": "pass",
+          "detail": "Blood group letters are not smudged is true."
+        },
+        {
+          "id": "6",
+          "label": "This group is allowed for the patient equals true",
+          "status": "pass",
+          "detail": "This group is allowed for the patient is true."
+        },
+        {
+          "id": "7",
+          "label": "Cross-match is compatible equals true",
+          "status": "pass",
+          "detail": "Cross-match is compatible is true."
+        },
+        {
+          "id": "8",
+          "label": "Bag is in date on the day needed equals true",
+          "status": "fail",
+          "detail": "Bag is in date on the day needed is false, not true."
+        },
+        {
+          "id": "9",
+          "label": "All five infection tests are printed and clear equals true",
+          "status": "pass",
+          "detail": "All five infection tests are printed and clear is true."
+        },
+        {
+          "id": "10",
+          "label": "Red cells on every paper equals true",
+          "status": "pass",
+          "detail": "Red cells on every paper is true."
+        },
+        {
+          "id": "stops",
+          "label": "Problems found is at most 0",
+          "status": "fail",
+          "detail": "Problems found is 1, not at most 0."
+        },
+        {
+          "id": "unsure",
+          "label": "Things a person must read is at most 0",
+          "status": "pass",
+          "detail": "Things a person must read is 0, at most 0."
+        },
+        {
+          "id": "verdict",
+          "label": "Last Check says: worked out",
+          "status": "pass",
+          "detail": "Last Check says was read: STOP."
+        }
+      ],
+      "figures": [
+        {
+          "label": "Problems found",
+          "value": "1"
+        },
+        {
+          "label": "Things a person must read",
+          "value": "0"
+        },
+        {
+          "label": "Last Check says",
+          "value": "STOP"
+        }
+      ],
+      "tables": [],
+      "outcome": {
+        "status": "reject",
+        "title": "Does not pass",
+        "summary": "2 of 21 checks failed: Bag is in date on the day needed equals true; Problems found is at most 0."
+      }
+    },
+    "facts": {
+      "e1": {
+        "paper": "request form",
+        "name": "Vikram Chauhan",
+        "hospital_id": "EDH261034",
+        "patient_group": "B",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "date_needed": "26/12/2026"
+      },
+      "e2": {
+        "paper": "cross-match report",
+        "name": "Vikram Chauhan",
+        "hospital_id": "EDH261034",
+        "patient_group": "B",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "unit_number": "EDH26044836",
+        "unit_group": "B",
+        "unit_rh": "Positive",
+        "result": "COMPATIBLE"
+      },
+      "e3": {
+        "paper": "bag label",
+        "product": "PACKED RED BLOOD CELLS",
+        "unit_number": "EDH26044836",
+        "unit_group": "B",
+        "unit_rh": "Positive",
+        "expires": "25/12/2026",
+        "hiv": "Non-reactive",
+        "hbsag": "Non-reactive",
+        "hcv": "Non-reactive",
+        "syphilis": "Non-reactive",
+        "malaria": "Not seen"
+      },
+      "e4": {
+        "paper": "wristband",
+        "name": "Vikram Chauhan",
+        "hospital_id": "EDH261034"
+      },
+      "e5": {
+        "label_colour": "pink",
+        "group_smudged": false
+      },
+      "c1": {
+        "stops": 1,
+        "unsure": 0,
+        "verdict": "STOP"
+      },
+      "r1": {
+        "approved": null,
+        "outcome": "review",
+        "edited": []
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-17.pdf",
+      "startedAt": 1798304941534,
+      "endedAt": 1798304949762,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798304941535,
+          "end": 1798304944817,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the request form",
+          "type": "extract",
+          "start": 1798304944817,
+          "end": 1798304947657,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; the ABO letters only: O, A, B or AB), patient_rh (text; Positive or Negative), component (text; the blood component needed), date_needed (a date written DD/MM/YYYY; Date needed). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"request form\",\n  \"name\": \"Vikram Chauhan\",\n  \"hospital_id\": \"EDH-261034\",\n  \"patient_group\": \"B\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"date_needed\": \"26-12-2026\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "Read the cross-match report",
+          "type": "extract",
+          "start": 1798304944817,
+          "end": 1798304948366,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; patient blood group, the ABO letters only: O, A, B or AB), patient_rh (text; of the patient, Positive or Negative), component (text; the blood component), unit_number (a code written with no spaces; blood unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; unit blood group, the ABO letters only: O, A, B or AB), unit_rh (text; of the unit, Positive or Negative), result (text; the cross-match result: compatible or incompatible). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"cross-match report\",\n  \"name\": \"Vikram Chauhan\",\n  \"hospital_id\": \"EDH-261034\",\n  \"patient_group\": \"B\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"unit_number\": \"EDH-26-044836\",\n  \"unit_group\": \"B\",\n  \"unit_rh\": \"Positive\",\n  \"result\": \"COMPATIBLE\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "Read the bag label",
+          "type": "extract",
+          "start": 1798304944817,
+          "end": 1798304948478,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), product (text; the product name in bold at the top), unit_number (a code written with no spaces; unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; the large letters, the ABO letters only: O, A, B or AB; null if any mark hides part of them), unit_rh (text; Positive or Negative), expires (a date written DD/MM/YYYY; Expires on), hiv (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hbsag (text; hepatitis B; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hcv (text; hepatitis C; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), syphilis (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), malaria (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"bag label\",\n  \"product\": \"PACKED RED BLOOD CELLS\",\n  \"unit_number\": \"EDH-26-044836\",\n  \"unit_group\": \"B\",\n  \"unit_rh\": \"Positive\",\n  \"expires\": \"25-12-2026\",\n  \"hiv\": \"Non-reactive\",\n  \"hbsag\": \"Non-reactive\",\n  \"hcv\": \"Non-reactive\",\n  \"syphilis\": \"Non-reactive\",\n  \"malaria\": \"Not seen\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e4",
+          "title": "Read the wristband",
+          "type": "extract",
+          "start": 1798304947657,
+          "end": 1798304949333,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; wristband if this is a small patient identity band showing a name, an ID, age and ward; otherwise one of: request form, cross-match report, bag label, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the patient's ID, the letters and numbers printed after 'ID:'; null if any part of it is unreadable, never a guess). Use null for anything that is not on the page.",
+          "answer": "{\"paper\": \"wristband\", \"name\": \"Vikram Chauhan\", \"hospital_id\": \"EDH-261034\"}",
+          "retries": 0
+        },
+        {
+          "block": "e5",
+          "title": "Second look at the bag label",
+          "type": "extract",
+          "start": 1798304948366,
+          "end": 1798304949761,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: label_colour (text; the background colour of the whole label, one word: blue, yellow, pink, white or other), group_smudged (true or false; true if a smudge, smear, stain, glare or tear touches the large blood group letters or the space right beside them, otherwise false). Use null for anything that is not on the page.",
+          "answer": "{\"label_colour\": \"pink\", \"group_smudged\": false}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Compare the papers",
+          "type": "check",
+          "start": 1798304949761,
+          "end": 1798304949762,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "r1",
+          "title": "Nurse and doctor decide",
+          "type": "review",
+          "start": 1798304949762,
+          "end": 1798304949762,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "case-18.pdf",
+    "status": "needs_review",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "1",
+          "label": "All four papers are here equals true",
+          "status": "pass",
+          "detail": "All four papers are here is true."
+        },
+        {
+          "id": "2a",
+          "label": "Read the request form: hospital_id matches Read the cross-match report: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the cross-match report: hospital_id agree: EDH261039."
+        },
+        {
+          "id": "2b",
+          "label": "Read the request form: hospital_id matches Read the wristband: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the wristband: hospital_id agree: EDH261039."
+        },
+        {
+          "id": "2c",
+          "label": "Read the request form: name matches Read the cross-match report: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the cross-match report: name agree: Leela Menon."
+        },
+        {
+          "id": "2d",
+          "label": "Read the request form: name matches Read the wristband: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the wristband: name agree: Leela Menon."
+        },
+        {
+          "id": "3a",
+          "label": "Same bag number on the report and the bag equals true",
+          "status": "pass",
+          "detail": "Same bag number on the report and the bag is true."
+        },
+        {
+          "id": "3b",
+          "label": "Read the cross-match report: unit_number matches Read the bag label: unit_number",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_number and Read the bag label: unit_number agree: EDH26048526."
+        },
+        {
+          "id": "4a",
+          "label": "Patient's group is the same on the request and report equals true",
+          "status": "pass",
+          "detail": "Patient's group is the same on the request and report is true."
+        },
+        {
+          "id": "4b",
+          "label": "Read the cross-match report: unit_group matches Read the bag label: unit_group",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_group and Read the bag label: unit_group agree: A."
+        },
+        {
+          "id": "4c",
+          "label": "Read the cross-match report: unit_rh matches Read the bag label: unit_rh",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_rh and Read the bag label: unit_rh agree: Positive."
+        },
+        {
+          "id": "5a",
+          "label": "Group shown by the label colour: worked out",
+          "status": "pass",
+          "detail": "Group shown by the label colour was read: A."
+        },
+        {
+          "id": "5b",
+          "label": "Label colour fits the group on the bag and the report equals true",
+          "status": "pass",
+          "detail": "Label colour fits the group on the bag and the report is true."
+        },
+        {
+          "id": "5c",
+          "label": "Blood group letters are not smudged equals true",
+          "status": "pass",
+          "detail": "Blood group letters are not smudged is true."
+        },
+        {
+          "id": "6",
+          "label": "This group is allowed for the patient equals true",
+          "status": "pass",
+          "detail": "This group is allowed for the patient is true."
+        },
+        {
+          "id": "7",
+          "label": "Cross-match is compatible equals true",
+          "status": "pass",
+          "detail": "Cross-match is compatible is true."
+        },
+        {
+          "id": "8",
+          "label": "Bag is in date on the day needed equals true",
+          "status": "pass",
+          "detail": "Bag is in date on the day needed is true."
+        },
+        {
+          "id": "9",
+          "label": "All five infection tests are printed and clear equals true",
+          "status": "flag",
+          "detail": "All five infection tests are printed and clear was not read, so this check could not be made. Marked for human review."
+        },
+        {
+          "id": "10",
+          "label": "Red cells on every paper equals true",
+          "status": "pass",
+          "detail": "Red cells on every paper is true."
+        },
+        {
+          "id": "stops",
+          "label": "Problems found is at most 0",
+          "status": "pass",
+          "detail": "Problems found is 0, at most 0."
+        },
+        {
+          "id": "unsure",
+          "label": "Things a person must read is at most 0",
+          "status": "flag",
+          "detail": "Things a person must read is 1, not at most 0."
+        },
+        {
+          "id": "verdict",
+          "label": "Last Check says: worked out",
+          "status": "pass",
+          "detail": "Last Check says was read: CANNOT READ."
+        }
+      ],
+      "figures": [
+        {
+          "label": "Problems found",
+          "value": "0"
+        },
+        {
+          "label": "Things a person must read",
+          "value": "1"
+        },
+        {
+          "label": "Last Check says",
+          "value": "CANNOT READ"
+        }
+      ],
+      "tables": [],
+      "outcome": {
+        "status": "refer",
+        "title": "Marked for human review",
+        "summary": "2 of 21 checks are marked for human review: All five infection tests are printed and clear equals true; Things a person must read is at most 0."
+      }
+    },
+    "facts": {
+      "e1": {
+        "paper": "request form",
+        "name": "Leela Menon",
+        "hospital_id": "EDH261039",
+        "patient_group": "A",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "date_needed": "26/12/2026"
+      },
+      "e2": {
+        "paper": "cross-match report",
+        "name": "Leela Menon",
+        "hospital_id": "EDH261039",
+        "patient_group": "A",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "unit_number": "EDH26048526",
+        "unit_group": "A",
+        "unit_rh": "Positive",
+        "result": "COMPATIBLE"
+      },
+      "e3": {
+        "paper": "bag label",
+        "product": "PACKED RED BLOOD CELLS",
+        "unit_number": "EDH26048526",
+        "unit_group": "A",
+        "unit_rh": "Positive",
+        "expires": "23/01/2027",
+        "hiv": "Non-reactive",
+        "hbsag": "Non-reactive",
+        "hcv": null,
+        "syphilis": "Non-reactive",
+        "malaria": "Not seen"
+      },
+      "e4": {
+        "paper": "wristband",
+        "name": "Leela Menon",
+        "hospital_id": "EDH261039"
+      },
+      "e5": {
+        "label_colour": "yellow",
+        "group_smudged": false
+      },
+      "c1": {
+        "stops": 0,
+        "unsure": 1,
+        "verdict": "CANNOT READ"
+      },
+      "r1": {
+        "approved": null,
+        "outcome": "review",
+        "edited": []
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-18.pdf",
+      "startedAt": 1798304941536,
+      "endedAt": 1798304949238,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798304941536,
+          "end": 1798304944567,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the request form",
+          "type": "extract",
+          "start": 1798304944567,
+          "end": 1798304946294,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; the ABO letters only: O, A, B or AB), patient_rh (text; Positive or Negative), component (text; the blood component needed), date_needed (a date written DD/MM/YYYY; Date needed). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"request form\",\n  \"name\": \"Leela Menon\",\n  \"hospital_id\": \"EDH-261039\",\n  \"patient_group\": \"A\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"date_needed\": \"26-12-2026\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "Read the cross-match report",
+          "type": "extract",
+          "start": 1798304944567,
+          "end": 1798304946517,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; patient blood group, the ABO letters only: O, A, B or AB), patient_rh (text; of the patient, Positive or Negative), component (text; the blood component), unit_number (a code written with no spaces; blood unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; unit blood group, the ABO letters only: O, A, B or AB), unit_rh (text; of the unit, Positive or Negative), result (text; the cross-match result: compatible or incompatible). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"cross-match report\",\n  \"name\": \"Leela Menon\",\n  \"hospital_id\": \"EDH-261039\",\n  \"patient_group\": \"A\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"unit_number\": \"EDH-26-048526\",\n  \"unit_group\": \"A\",\n  \"unit_rh\": \"Positive\",\n  \"result\": \"COMPATIBLE\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "Read the bag label",
+          "type": "extract",
+          "start": 1798304944567,
+          "end": 1798304946848,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), product (text; the product name in bold at the top), unit_number (a code written with no spaces; unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; the large letters, the ABO letters only: O, A, B or AB; null if any mark hides part of them), unit_rh (text; Positive or Negative), expires (a date written DD/MM/YYYY; Expires on), hiv (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hbsag (text; hepatitis B; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hcv (text; hepatitis C; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), syphilis (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), malaria (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"bag label\",\n  \"product\": \"PACKED RED BLOOD CELLS\",\n  \"unit_number\": \"EDH-26-048526\",\n  \"unit_group\": \"A\",\n  \"unit_rh\": \"Positive\",\n  \"expires\": \"23-01-2027\",\n  \"hiv\": \"Non-reactive\",\n  \"hbsag\": \"Non-reactive\",\n  \"hcv\": null,\n  \"syphilis\": \"Non-reactive\",\n  \"malaria\": \"Not seen\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e4",
+          "title": "Read the wristband",
+          "type": "extract",
+          "start": 1798304946294,
+          "end": 1798304948888,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; wristband if this is a small patient identity band showing a name, an ID, age and ward; otherwise one of: request form, cross-match report, bag label, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the patient's ID, the letters and numbers printed after 'ID:'; null if any part of it is unreadable, never a guess). Use null for anything that is not on the page.",
+          "answer": "{\"paper\": \"wristband\", \"name\": \"Leela Menon\", \"hospital_id\": \"EDH-261039\"}",
+          "retries": 0
+        },
+        {
+          "block": "e5",
+          "title": "Second look at the bag label",
+          "type": "extract",
+          "start": 1798304946517,
+          "end": 1798304949236,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: label_colour (text; the background colour of the whole label, one word: blue, yellow, pink, white or other), group_smudged (true or false; true if a smudge, smear, stain, glare or tear touches the large blood group letters or the space right beside them, otherwise false). Use null for anything that is not on the page.",
+          "answer": "{\"label_colour\": \"yellow\", \"group_smudged\": false}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Compare the papers",
+          "type": "check",
+          "start": 1798304949236,
+          "end": 1798304949238,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "r1",
+          "title": "Nurse and doctor decide",
+          "type": "review",
+          "start": 1798304949238,
+          "end": 1798304949238,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 3,
+    "file": "case-19.pdf",
+    "status": "needs_review",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "1",
+          "label": "All four papers are here equals true",
+          "status": "pass",
+          "detail": "All four papers are here is true."
+        },
+        {
+          "id": "2a",
+          "label": "Read the request form: hospital_id matches Read the cross-match report: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the cross-match report: hospital_id agree: EDH261046."
+        },
+        {
+          "id": "2b",
+          "label": "Read the request form: hospital_id matches Read the wristband: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the wristband: hospital_id agree: EDH261046."
+        },
+        {
+          "id": "2c",
+          "label": "Read the request form: name matches Read the cross-match report: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the cross-match report: name agree: Harish Patel."
+        },
+        {
+          "id": "2d",
+          "label": "Read the request form: name matches Read the wristband: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the wristband: name agree: Harish Patel."
+        },
+        {
+          "id": "3a",
+          "label": "Same bag number on the report and the bag equals true",
+          "status": "flag",
+          "detail": "Same bag number on the report and the bag was not read, so this check could not be made. Marked for human review."
+        },
+        {
+          "id": "3b",
+          "label": "Read the cross-match report: unit_number matches Read the bag label: unit_number",
+          "status": "flag",
+          "detail": "Read the cross-match report: unit_number is EDH26048537 but Read the bag label: unit_number is EDH2604853."
+        },
+        {
+          "id": "4a",
+          "label": "Patient's group is the same on the request and report equals true",
+          "status": "pass",
+          "detail": "Patient's group is the same on the request and report is true."
+        },
+        {
+          "id": "4b",
+          "label": "Read the cross-match report: unit_group matches Read the bag label: unit_group",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_group and Read the bag label: unit_group agree: O."
+        },
+        {
+          "id": "4c",
+          "label": "Read the cross-match report: unit_rh matches Read the bag label: unit_rh",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_rh and Read the bag label: unit_rh agree: Positive."
+        },
+        {
+          "id": "5a",
+          "label": "Group shown by the label colour: worked out",
+          "status": "pass",
+          "detail": "Group shown by the label colour was read: O."
+        },
+        {
+          "id": "5b",
+          "label": "Label colour fits the group on the bag and the report equals true",
+          "status": "pass",
+          "detail": "Label colour fits the group on the bag and the report is true."
+        },
+        {
+          "id": "5c",
+          "label": "Blood group letters are not smudged equals true",
+          "status": "flag",
+          "detail": "Blood group letters are not smudged was not read, so this check could not be made. Marked for human review."
+        },
+        {
+          "id": "6",
+          "label": "This group is allowed for the patient equals true",
+          "status": "pass",
+          "detail": "This group is allowed for the patient is true."
+        },
+        {
+          "id": "7",
+          "label": "Cross-match is compatible equals true",
+          "status": "pass",
+          "detail": "Cross-match is compatible is true."
+        },
+        {
+          "id": "8",
+          "label": "Bag is in date on the day needed equals true",
+          "status": "pass",
+          "detail": "Bag is in date on the day needed is true."
+        },
+        {
+          "id": "9",
+          "label": "All five infection tests are printed and clear equals true",
+          "status": "pass",
+          "detail": "All five infection tests are printed and clear is true."
+        },
+        {
+          "id": "10",
+          "label": "Red cells on every paper equals true",
+          "status": "pass",
+          "detail": "Red cells on every paper is true."
+        },
+        {
+          "id": "stops",
+          "label": "Problems found is at most 0",
+          "status": "pass",
+          "detail": "Problems found is 0, at most 0."
+        },
+        {
+          "id": "unsure",
+          "label": "Things a person must read is at most 0",
+          "status": "flag",
+          "detail": "Things a person must read is 2, not at most 0."
+        },
+        {
+          "id": "verdict",
+          "label": "Last Check says: worked out",
+          "status": "pass",
+          "detail": "Last Check says was read: CANNOT READ."
+        }
+      ],
+      "figures": [
+        {
+          "label": "Problems found",
+          "value": "0"
+        },
+        {
+          "label": "Things a person must read",
+          "value": "2"
+        },
+        {
+          "label": "Last Check says",
+          "value": "CANNOT READ"
+        }
+      ],
+      "tables": [],
+      "outcome": {
+        "status": "refer",
+        "title": "Marked for human review",
+        "summary": "4 of 21 checks are marked for human review: Same bag number on the report and the bag equals true; Read the cross-match report: unit_number matches Read the bag label: unit_number; Blood group letters are not smudged equals true; Things a person must read is at most 0."
+      }
+    },
+    "facts": {
+      "e1": {
+        "paper": "request form",
+        "name": "Harish Patel",
+        "hospital_id": "EDH261046",
+        "patient_group": "O",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "date_needed": "26/12/2026"
+      },
+      "e2": {
+        "paper": "cross-match report",
+        "name": "Harish Patel",
+        "hospital_id": "EDH261046",
+        "patient_group": "O",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "unit_number": "EDH26048537",
+        "unit_group": "O",
+        "unit_rh": "Positive",
+        "result": "COMPATIBLE"
+      },
+      "e3": {
+        "paper": "bag label",
+        "product": "PACKED RED BLOOD CELLS",
+        "unit_number": "EDH2604853",
+        "unit_group": "O",
+        "unit_rh": "Positive",
+        "expires": "23/01/2027",
+        "hiv": "Non-reactive",
+        "hbsag": "Non-reactive",
+        "hcv": "Non-reactive",
+        "syphilis": "Non-reactive",
+        "malaria": "Not seen"
+      },
+      "e4": {
+        "paper": "wristband",
+        "name": "Harish Patel",
+        "hospital_id": "EDH261046"
+      },
+      "e5": {
+        "label_colour": "blue",
+        "group_smudged": true
+      },
+      "c1": {
+        "stops": 0,
+        "unsure": 2,
+        "verdict": "CANNOT READ"
+      },
+      "r1": {
+        "approved": null,
+        "outcome": "review",
+        "edited": []
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-19.pdf",
+      "startedAt": 1798304949242,
+      "endedAt": 1798304955194,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798304949242,
+          "end": 1798304950794,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the request form",
+          "type": "extract",
+          "start": 1798304950794,
+          "end": 1798304952416,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; the ABO letters only: O, A, B or AB), patient_rh (text; Positive or Negative), component (text; the blood component needed), date_needed (a date written DD/MM/YYYY; Date needed). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"request form\",\n  \"name\": \"Harish Patel\",\n  \"hospital_id\": \"EDH-261046\",\n  \"patient_group\": \"O\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"date_needed\": \"26-12-2026\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "Read the cross-match report",
+          "type": "extract",
+          "start": 1798304950794,
+          "end": 1798304952732,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; patient blood group, the ABO letters only: O, A, B or AB), patient_rh (text; of the patient, Positive or Negative), component (text; the blood component), unit_number (a code written with no spaces; blood unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; unit blood group, the ABO letters only: O, A, B or AB), unit_rh (text; of the unit, Positive or Negative), result (text; the cross-match result: compatible or incompatible). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"cross-match report\",\n  \"name\": \"Harish Patel\",\n  \"hospital_id\": \"EDH-261046\",\n  \"patient_group\": \"O\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"unit_number\": \"EDH-26-048537\",\n  \"unit_group\": \"O\",\n  \"unit_rh\": \"Positive\",\n  \"result\": \"COMPATIBLE\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "Read the bag label",
+          "type": "extract",
+          "start": 1798304950794,
+          "end": 1798304952732,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), product (text; the product name in bold at the top), unit_number (a code written with no spaces; unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; the large letters, the ABO letters only: O, A, B or AB; null if any mark hides part of them), unit_rh (text; Positive or Negative), expires (a date written DD/MM/YYYY; Expires on), hiv (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hbsag (text; hepatitis B; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hcv (text; hepatitis C; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), syphilis (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), malaria (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label). Use null for anything that is not on the page.",
+          "answer": "{\"paper\": \"bag label\", \"product\": \"PACKED RED BLOOD CELLS\", \"unit_number\": \"EDH-26-04853\", \"unit_group\": \"O\", \"unit_rh\": \"Positive\", \"expires\": \"23-01-2027\", \"hiv\": \"Non-reactive\", \"hbsag\": \"Non-reactive\", \"hcv\": \"Non-reactive\", \"syphilis\": \"Non-reactive\", \"malaria\": \"Not seen\"}",
+          "retries": 0
+        },
+        {
+          "block": "e4",
+          "title": "Read the wristband",
+          "type": "extract",
+          "start": 1798304952416,
+          "end": 1798304954710,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; wristband if this is a small patient identity band showing a name, an ID, age and ward; otherwise one of: request form, cross-match report, bag label, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the patient's ID, the letters and numbers printed after 'ID:'; null if any part of it is unreadable, never a guess). Use null for anything that is not on the page.",
+          "answer": "{\"paper\": \"wristband\", \"name\": \"Harish Patel\", \"hospital_id\": \"EDH-261046\"}",
+          "retries": 0
+        },
+        {
+          "block": "e5",
+          "title": "Second look at the bag label",
+          "type": "extract",
+          "start": 1798304952732,
+          "end": 1798304955192,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: label_colour (text; the background colour of the whole label, one word: blue, yellow, pink, white or other), group_smudged (true or false; true if a smudge, smear, stain, glare or tear touches the large blood group letters or the space right beside them, otherwise false). Use null for anything that is not on the page.",
+          "answer": "{\"label_colour\": \"blue\", \"group_smudged\": true}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Compare the papers",
+          "type": "check",
+          "start": 1798304955192,
+          "end": 1798304955194,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "r1",
+          "title": "Nurse and doctor decide",
+          "type": "review",
+          "start": 1798304955194,
+          "end": 1798304955194,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 4,
+    "file": "case-20.pdf",
+    "status": "needs_review",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "1",
+          "label": "All four papers are here equals true",
+          "status": "pass",
+          "detail": "All four papers are here is true."
+        },
+        {
+          "id": "2a",
+          "label": "Read the request form: hospital_id matches Read the cross-match report: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the cross-match report: hospital_id agree: EDH261052."
+        },
+        {
+          "id": "2b",
+          "label": "Read the request form: hospital_id matches Read the wristband: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the wristband: hospital_id agree: EDH261052."
+        },
+        {
+          "id": "2c",
+          "label": "Read the request form: name matches Read the cross-match report: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the cross-match report: name agree: Neha Gupta."
+        },
+        {
+          "id": "2d",
+          "label": "Read the request form: name matches Read the wristband: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the wristband: name agree: Neha Gupta."
+        },
+        {
+          "id": "3a",
+          "label": "Same bag number on the report and the bag equals true",
+          "status": "pass",
+          "detail": "Same bag number on the report and the bag is true."
+        },
+        {
+          "id": "3b",
+          "label": "Read the cross-match report: unit_number matches Read the bag label: unit_number",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_number and Read the bag label: unit_number agree: EDH26048544."
+        },
+        {
+          "id": "4a",
+          "label": "Patient's group is the same on the request and report equals true",
+          "status": "pass",
+          "detail": "Patient's group is the same on the request and report is true."
+        },
+        {
+          "id": "4b",
+          "label": "Read the cross-match report: unit_group matches Read the bag label: unit_group",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_group and Read the bag label: unit_group agree: AB."
+        },
+        {
+          "id": "4c",
+          "label": "Read the cross-match report: unit_rh matches Read the bag label: unit_rh",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_rh and Read the bag label: unit_rh agree: Positive."
+        },
+        {
+          "id": "5a",
+          "label": "Group shown by the label colour: worked out",
+          "status": "pass",
+          "detail": "Group shown by the label colour was read: AB."
+        },
+        {
+          "id": "5b",
+          "label": "Label colour fits the group on the bag and the report equals true",
+          "status": "pass",
+          "detail": "Label colour fits the group on the bag and the report is true."
+        },
+        {
+          "id": "5c",
+          "label": "Blood group letters are not smudged equals true",
+          "status": "pass",
+          "detail": "Blood group letters are not smudged is true."
+        },
+        {
+          "id": "6",
+          "label": "This group is allowed for the patient equals true",
+          "status": "pass",
+          "detail": "This group is allowed for the patient is true."
+        },
+        {
+          "id": "7",
+          "label": "Cross-match is compatible equals true",
+          "status": "fail",
+          "detail": "Cross-match is compatible is false, not true."
+        },
+        {
+          "id": "8",
+          "label": "Bag is in date on the day needed equals true",
+          "status": "pass",
+          "detail": "Bag is in date on the day needed is true."
+        },
+        {
+          "id": "9",
+          "label": "All five infection tests are printed and clear equals true",
+          "status": "pass",
+          "detail": "All five infection tests are printed and clear is true."
+        },
+        {
+          "id": "10",
+          "label": "Red cells on every paper equals true",
+          "status": "pass",
+          "detail": "Red cells on every paper is true."
+        },
+        {
+          "id": "stops",
+          "label": "Problems found is at most 0",
+          "status": "fail",
+          "detail": "Problems found is 1, not at most 0."
+        },
+        {
+          "id": "unsure",
+          "label": "Things a person must read is at most 0",
+          "status": "pass",
+          "detail": "Things a person must read is 0, at most 0."
+        },
+        {
+          "id": "verdict",
+          "label": "Last Check says: worked out",
+          "status": "pass",
+          "detail": "Last Check says was read: STOP."
+        }
+      ],
+      "figures": [
+        {
+          "label": "Problems found",
+          "value": "1"
+        },
+        {
+          "label": "Things a person must read",
+          "value": "0"
+        },
+        {
+          "label": "Last Check says",
+          "value": "STOP"
+        }
+      ],
+      "tables": [],
+      "outcome": {
+        "status": "reject",
+        "title": "Does not pass",
+        "summary": "2 of 21 checks failed: Cross-match is compatible equals true; Problems found is at most 0."
+      }
+    },
+    "facts": {
+      "e1": {
+        "paper": "request form",
+        "name": "Neha Gupta",
+        "hospital_id": "EDH261052",
+        "patient_group": "AB",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "date_needed": "26/12/2026"
+      },
+      "e2": {
+        "paper": "cross-match report",
+        "name": "Neha Gupta",
+        "hospital_id": "EDH261052",
+        "patient_group": "AB",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "unit_number": "EDH26048544",
+        "unit_group": "AB",
+        "unit_rh": "Positive",
+        "result": "INCOMPATIBLE"
+      },
+      "e3": {
+        "paper": "bag label",
+        "product": "PACKED RED BLOOD CELLS",
+        "unit_number": "EDH26048544",
+        "unit_group": "AB",
+        "unit_rh": "Positive",
+        "expires": "23/01/2027",
+        "hiv": "Non-reactive",
+        "hbsag": "Non-reactive",
+        "hcv": "Non-reactive",
+        "syphilis": "Non-reactive",
+        "malaria": "Not seen"
+      },
+      "e4": {
+        "paper": "wristband",
+        "name": "Neha Gupta",
+        "hospital_id": "EDH261052"
+      },
+      "e5": {
+        "label_colour": "white",
+        "group_smudged": false
+      },
+      "c1": {
+        "stops": 1,
+        "unsure": 0,
+        "verdict": "STOP"
+      },
+      "r1": {
+        "approved": null,
+        "outcome": "review",
+        "edited": []
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-20.pdf",
+      "startedAt": 1798304949765,
+      "endedAt": 1798304955596,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798304949765,
+          "end": 1798304951346,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the request form",
+          "type": "extract",
+          "start": 1798304951346,
+          "end": 1798304953812,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; the ABO letters only: O, A, B or AB), patient_rh (text; Positive or Negative), component (text; the blood component needed), date_needed (a date written DD/MM/YYYY; Date needed). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"request form\",\n  \"name\": \"Neha Gupta\",\n  \"hospital_id\": \"EDH-261052\",\n  \"patient_group\": \"AB\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"date_needed\": \"26-12-2026\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "Read the cross-match report",
+          "type": "extract",
+          "start": 1798304951346,
+          "end": 1798304954259,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; patient blood group, the ABO letters only: O, A, B or AB), patient_rh (text; of the patient, Positive or Negative), component (text; the blood component), unit_number (a code written with no spaces; blood unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; unit blood group, the ABO letters only: O, A, B or AB), unit_rh (text; of the unit, Positive or Negative), result (text; the cross-match result: compatible or incompatible). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"cross-match report\",\n  \"name\": \"Neha Gupta\",\n  \"hospital_id\": \"EDH-261052\",\n  \"patient_group\": \"AB\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"unit_number\": \"EDH-26-048544\",\n  \"unit_group\": \"AB\",\n  \"unit_rh\": \"Positive\",\n  \"result\": \"INCOMPATIBLE\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "Read the bag label",
+          "type": "extract",
+          "start": 1798304951346,
+          "end": 1798304954305,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), product (text; the product name in bold at the top), unit_number (a code written with no spaces; unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; the large letters, the ABO letters only: O, A, B or AB; null if any mark hides part of them), unit_rh (text; Positive or Negative), expires (a date written DD/MM/YYYY; Expires on), hiv (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hbsag (text; hepatitis B; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hcv (text; hepatitis C; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), syphilis (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), malaria (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"bag label\",\n  \"product\": \"PACKED RED BLOOD CELLS\",\n  \"unit_number\": \"EDH-26-048544\",\n  \"unit_group\": \"AB\",\n  \"unit_rh\": \"Positive\",\n  \"expires\": \"23/01/2027\",\n  \"hiv\": \"Non-reactive\",\n  \"hbsag\": \"Non-reactive\",\n  \"hcv\": \"Non-reactive\",\n  \"syphilis\": \"Non-reactive\",\n  \"malaria\": \"Not seen\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e4",
+          "title": "Read the wristband",
+          "type": "extract",
+          "start": 1798304953812,
+          "end": 1798304955201,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; wristband if this is a small patient identity band showing a name, an ID, age and ward; otherwise one of: request form, cross-match report, bag label, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the patient's ID, the letters and numbers printed after 'ID:'; null if any part of it is unreadable, never a guess). Use null for anything that is not on the page.",
+          "answer": "{\"paper\": \"wristband\", \"name\": \"Neha Gupta\", \"hospital_id\": \"EDH-261052\"}",
+          "retries": 0
+        },
+        {
+          "block": "e5",
+          "title": "Second look at the bag label",
+          "type": "extract",
+          "start": 1798304954259,
+          "end": 1798304955595,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: label_colour (text; the background colour of the whole label, one word: blue, yellow, pink, white or other), group_smudged (true or false; true if a smudge, smear, stain, glare or tear touches the large blood group letters or the space right beside them, otherwise false). Use null for anything that is not on the page.",
+          "answer": "{\"label_colour\": \"white\", \"group_smudged\": false}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Compare the papers",
+          "type": "check",
+          "start": 1798304955595,
+          "end": 1798304955596,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "r1",
+          "title": "Nurse and doctor decide",
+          "type": "review",
+          "start": 1798304955596,
+          "end": 1798304955596,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 5,
+    "file": "case-21.pdf",
+    "status": "needs_review",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "1",
+          "label": "All four papers are here equals true",
+          "status": "fail",
+          "detail": "All four papers are here is false, not true."
+        },
+        {
+          "id": "2a",
+          "label": "Read the request form: hospital_id matches Read the cross-match report: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the cross-match report: hospital_id agree: EDH261058."
+        },
+        {
+          "id": "2b",
+          "label": "Read the request form: hospital_id matches Read the wristband: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the wristband: hospital_id agree: EDH261058."
+        },
+        {
+          "id": "2c",
+          "label": "Read the request form: name matches Read the cross-match report: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the cross-match report: name agree: Yusuf Pathan."
+        },
+        {
+          "id": "2d",
+          "label": "Read the request form: name matches Read the wristband: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the wristband: name agree: Yusuf Pathan."
+        },
+        {
+          "id": "3a",
+          "label": "Same bag number on the report and the bag equals true",
+          "status": "pass",
+          "detail": "Same bag number on the report and the bag is true."
+        },
+        {
+          "id": "3b",
+          "label": "Read the cross-match report: unit_number matches Read the bag label: unit_number",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_number and Read the bag label: unit_number agree: EDH26048551."
+        },
+        {
+          "id": "4a",
+          "label": "Patient's group is the same on the request and report equals true",
+          "status": "pass",
+          "detail": "Patient's group is the same on the request and report is true."
+        },
+        {
+          "id": "4b",
+          "label": "Read the cross-match report: unit_group matches Read the bag label: unit_group",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_group and Read the bag label: unit_group agree: A."
+        },
+        {
+          "id": "4c",
+          "label": "Read the cross-match report: unit_rh matches Read the bag label: unit_rh",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_rh and Read the bag label: unit_rh agree: Positive."
+        },
+        {
+          "id": "5a",
+          "label": "Group shown by the label colour: worked out",
+          "status": "pass",
+          "detail": "Group shown by the label colour was read: A."
+        },
+        {
+          "id": "5b",
+          "label": "Label colour fits the group on the bag and the report equals true",
+          "status": "pass",
+          "detail": "Label colour fits the group on the bag and the report is true."
+        },
+        {
+          "id": "5c",
+          "label": "Blood group letters are not smudged equals true",
+          "status": "pass",
+          "detail": "Blood group letters are not smudged is true."
+        },
+        {
+          "id": "6",
+          "label": "This group is allowed for the patient equals true",
+          "status": "pass",
+          "detail": "This group is allowed for the patient is true."
+        },
+        {
+          "id": "7",
+          "label": "Cross-match is compatible equals true",
+          "status": "pass",
+          "detail": "Cross-match is compatible is true."
+        },
+        {
+          "id": "8",
+          "label": "Bag is in date on the day needed equals true",
+          "status": "pass",
+          "detail": "Bag is in date on the day needed is true."
+        },
+        {
+          "id": "9",
+          "label": "All five infection tests are printed and clear equals true",
+          "status": "pass",
+          "detail": "All five infection tests are printed and clear is true."
+        },
+        {
+          "id": "10",
+          "label": "Red cells on every paper equals true",
+          "status": "pass",
+          "detail": "Red cells on every paper is true."
+        },
+        {
+          "id": "stops",
+          "label": "Problems found is at most 0",
+          "status": "fail",
+          "detail": "Problems found is 1, not at most 0."
+        },
+        {
+          "id": "unsure",
+          "label": "Things a person must read is at most 0",
+          "status": "pass",
+          "detail": "Things a person must read is 0, at most 0."
+        },
+        {
+          "id": "verdict",
+          "label": "Last Check says: worked out",
+          "status": "pass",
+          "detail": "Last Check says was read: STOP."
+        }
+      ],
+      "figures": [
+        {
+          "label": "Problems found",
+          "value": "1"
+        },
+        {
+          "label": "Things a person must read",
+          "value": "0"
+        },
+        {
+          "label": "Last Check says",
+          "value": "STOP"
+        }
+      ],
+      "tables": [],
+      "outcome": {
+        "status": "reject",
+        "title": "Does not pass",
+        "summary": "2 of 21 checks failed: All four papers are here equals true; Problems found is at most 0."
+      }
+    },
+    "facts": {
+      "e1": {
+        "paper": "request form",
+        "name": "Yusuf Pathan",
+        "hospital_id": "EDH261058",
+        "patient_group": "A",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "date_needed": "26/12/2026"
+      },
+      "e2": {
+        "paper": "cross-match report",
+        "name": "Yusuf Pathan",
+        "hospital_id": "EDH261058",
+        "patient_group": "A",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "unit_number": "EDH26048551",
+        "unit_group": "A",
+        "unit_rh": "Positive",
+        "result": "COMPATIBLE"
+      },
+      "e3": {
+        "paper": "bag label",
+        "product": "PACKED RED BLOOD CELLS",
+        "unit_number": "EDH26048551",
+        "unit_group": "A",
+        "unit_rh": "Positive",
+        "expires": "23/01/2027",
+        "hiv": "Non-reactive",
+        "hbsag": "Non-reactive",
+        "hcv": "Non-reactive",
+        "syphilis": "Non-reactive",
+        "malaria": "Not seen"
+      },
+      "e4": {
+        "paper": "request form",
+        "name": "Yusuf Pathan",
+        "hospital_id": "EDH261058"
+      },
+      "e5": {
+        "label_colour": "yellow",
+        "group_smudged": false
+      },
+      "c1": {
+        "stops": 1,
+        "unsure": 0,
+        "verdict": "STOP"
+      },
+      "r1": {
+        "approved": null,
+        "outcome": "review",
+        "edited": []
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-21.pdf",
+      "startedAt": 1798304955197,
+      "endedAt": 1798304960824,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798304955197,
+          "end": 1798304956444,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the request form",
+          "type": "extract",
+          "start": 1798304956444,
+          "end": 1798304958233,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; the ABO letters only: O, A, B or AB), patient_rh (text; Positive or Negative), component (text; the blood component needed), date_needed (a date written DD/MM/YYYY; Date needed). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"request form\",\n  \"name\": \"Yusuf Pathan\",\n  \"hospital_id\": \"EDH-261058\",\n  \"patient_group\": \"A\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"date_needed\": \"26-12-2026\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "Read the cross-match report",
+          "type": "extract",
+          "start": 1798304956444,
+          "end": 1798304958353,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; patient blood group, the ABO letters only: O, A, B or AB), patient_rh (text; of the patient, Positive or Negative), component (text; the blood component), unit_number (a code written with no spaces; blood unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; unit blood group, the ABO letters only: O, A, B or AB), unit_rh (text; of the unit, Positive or Negative), result (text; the cross-match result: compatible or incompatible). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"cross-match report\",\n  \"name\": \"Yusuf Pathan\",\n  \"hospital_id\": \"EDH-261058\",\n  \"patient_group\": \"A\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"unit_number\": \"EDH-26-048551\",\n  \"unit_group\": \"A\",\n  \"unit_rh\": \"Positive\",\n  \"result\": \"COMPATIBLE\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "Read the bag label",
+          "type": "extract",
+          "start": 1798304956444,
+          "end": 1798304958482,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), product (text; the product name in bold at the top), unit_number (a code written with no spaces; unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; the large letters, the ABO letters only: O, A, B or AB; null if any mark hides part of them), unit_rh (text; Positive or Negative), expires (a date written DD/MM/YYYY; Expires on), hiv (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hbsag (text; hepatitis B; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hcv (text; hepatitis C; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), syphilis (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), malaria (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"bag label\",\n  \"product\": \"PACKED RED BLOOD CELLS\",\n  \"unit_number\": \"EDH-26-048551\",\n  \"unit_group\": \"A\",\n  \"unit_rh\": \"Positive\",\n  \"expires\": \"23-01-2027\",\n  \"hiv\": \"Non-reactive\",\n  \"hbsag\": \"Non-reactive\",\n  \"hcv\": \"Non-reactive\",\n  \"syphilis\": \"Non-reactive\",\n  \"malaria\": \"Not seen\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e4",
+          "title": "Read the wristband",
+          "type": "extract",
+          "start": 1798304958233,
+          "end": 1798304960488,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; wristband if this is a small patient identity band showing a name, an ID, age and ward; otherwise one of: request form, cross-match report, bag label, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the patient's ID, the letters and numbers printed after 'ID:'; null if any part of it is unreadable, never a guess). Use null for anything that is not on the page.",
+          "answer": "{\"paper\": \"request form\", \"name\": \"Yusuf Pathan\", \"hospital_id\": \"EDH-261058\"}",
+          "retries": 0
+        },
+        {
+          "block": "e5",
+          "title": "Second look at the bag label",
+          "type": "extract",
+          "start": 1798304958353,
+          "end": 1798304960823,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: label_colour (text; the background colour of the whole label, one word: blue, yellow, pink, white or other), group_smudged (true or false; true if a smudge, smear, stain, glare or tear touches the large blood group letters or the space right beside them, otherwise false). Use null for anything that is not on the page.",
+          "answer": "{\"label_colour\": \"yellow\", \"group_smudged\": false}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Compare the papers",
+          "type": "check",
+          "start": 1798304960823,
+          "end": 1798304960824,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "r1",
+          "title": "Nurse and doctor decide",
+          "type": "review",
+          "start": 1798304960824,
+          "end": 1798304960824,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 6,
+    "file": "case-22.pdf",
+    "status": "needs_review",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "1",
+          "label": "All four papers are here equals true",
+          "status": "pass",
+          "detail": "All four papers are here is true."
+        },
+        {
+          "id": "2a",
+          "label": "Read the request form: hospital_id matches Read the cross-match report: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the cross-match report: hospital_id agree: EDH261065."
+        },
+        {
+          "id": "2b",
+          "label": "Read the request form: hospital_id matches Read the wristband: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the wristband: hospital_id agree: EDH261065."
+        },
+        {
+          "id": "2c",
+          "label": "Read the request form: name matches Read the cross-match report: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the cross-match report: name agree: Deepa Iyer."
+        },
+        {
+          "id": "2d",
+          "label": "Read the request form: name matches Read the wristband: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the wristband: name agree: Deepa Iyer."
+        },
+        {
+          "id": "3a",
+          "label": "Same bag number on the report and the bag equals true",
+          "status": "pass",
+          "detail": "Same bag number on the report and the bag is true."
+        },
+        {
+          "id": "3b",
+          "label": "Read the cross-match report: unit_number matches Read the bag label: unit_number",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_number and Read the bag label: unit_number agree: EDH26048569."
+        },
+        {
+          "id": "4a",
+          "label": "Patient's group is the same on the request and report equals true",
+          "status": "pass",
+          "detail": "Patient's group is the same on the request and report is true."
+        },
+        {
+          "id": "4b",
+          "label": "Read the cross-match report: unit_group matches Read the bag label: unit_group",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_group and Read the bag label: unit_group agree: B."
+        },
+        {
+          "id": "4c",
+          "label": "Read the cross-match report: unit_rh matches Read the bag label: unit_rh",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_rh and Read the bag label: unit_rh agree: Positive."
+        },
+        {
+          "id": "5a",
+          "label": "Group shown by the label colour: worked out",
+          "status": "pass",
+          "detail": "Group shown by the label colour was read: B."
+        },
+        {
+          "id": "5b",
+          "label": "Label colour fits the group on the bag and the report equals true",
+          "status": "pass",
+          "detail": "Label colour fits the group on the bag and the report is true."
+        },
+        {
+          "id": "5c",
+          "label": "Blood group letters are not smudged equals true",
+          "status": "pass",
+          "detail": "Blood group letters are not smudged is true."
+        },
+        {
+          "id": "6",
+          "label": "This group is allowed for the patient equals true",
+          "status": "pass",
+          "detail": "This group is allowed for the patient is true."
+        },
+        {
+          "id": "7",
+          "label": "Cross-match is compatible equals true",
+          "status": "pass",
+          "detail": "Cross-match is compatible is true."
+        },
+        {
+          "id": "8",
+          "label": "Bag is in date on the day needed equals true",
+          "status": "pass",
+          "detail": "Bag is in date on the day needed is true."
+        },
+        {
+          "id": "9",
+          "label": "All five infection tests are printed and clear equals true",
+          "status": "pass",
+          "detail": "All five infection tests are printed and clear is true."
+        },
+        {
+          "id": "10",
+          "label": "Red cells on every paper equals true",
+          "status": "fail",
+          "detail": "Red cells on every paper is false, not true."
+        },
+        {
+          "id": "stops",
+          "label": "Problems found is at most 0",
+          "status": "fail",
+          "detail": "Problems found is 1, not at most 0."
+        },
+        {
+          "id": "unsure",
+          "label": "Things a person must read is at most 0",
+          "status": "pass",
+          "detail": "Things a person must read is 0, at most 0."
+        },
+        {
+          "id": "verdict",
+          "label": "Last Check says: worked out",
+          "status": "pass",
+          "detail": "Last Check says was read: STOP."
+        }
+      ],
+      "figures": [
+        {
+          "label": "Problems found",
+          "value": "1"
+        },
+        {
+          "label": "Things a person must read",
+          "value": "0"
+        },
+        {
+          "label": "Last Check says",
+          "value": "STOP"
+        }
+      ],
+      "tables": [],
+      "outcome": {
+        "status": "reject",
+        "title": "Does not pass",
+        "summary": "2 of 21 checks failed: Red cells on every paper equals true; Problems found is at most 0."
+      }
+    },
+    "facts": {
+      "e1": {
+        "paper": "request form",
+        "name": "Deepa Iyer",
+        "hospital_id": "EDH261065",
+        "patient_group": "B",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "date_needed": "26/12/2026"
+      },
+      "e2": {
+        "paper": "cross-match report",
+        "name": "Deepa Iyer",
+        "hospital_id": "EDH261065",
+        "patient_group": "B",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "unit_number": "EDH26048569",
+        "unit_group": "B",
+        "unit_rh": "Positive",
+        "result": "COMPATIBLE"
+      },
+      "e3": {
+        "paper": "bag label",
+        "product": "FRESH FROZEN PLASMA",
+        "unit_number": "EDH26048569",
+        "unit_group": "B",
+        "unit_rh": "Positive",
+        "expires": "12/12/2027",
+        "hiv": "Non-reactive",
+        "hbsag": "Non-reactive",
+        "hcv": "Non-reactive",
+        "syphilis": "Non-reactive",
+        "malaria": "Not seen"
+      },
+      "e4": {
+        "paper": "wristband",
+        "name": "Deepa Iyer",
+        "hospital_id": "EDH261065"
+      },
+      "e5": {
+        "label_colour": "pink",
+        "group_smudged": false
+      },
+      "c1": {
+        "stops": 1,
+        "unsure": 0,
+        "verdict": "STOP"
+      },
+      "r1": {
+        "approved": null,
+        "outcome": "review",
+        "edited": []
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-22.pdf",
+      "startedAt": 1798304955599,
+      "endedAt": 1798304961402,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798304955599,
+          "end": 1798304956799,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the request form",
+          "type": "extract",
+          "start": 1798304956799,
+          "end": 1798304959522,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; the ABO letters only: O, A, B or AB), patient_rh (text; Positive or Negative), component (text; the blood component needed), date_needed (a date written DD/MM/YYYY; Date needed). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"request form\",\n  \"name\": \"Deepa Iyer\",\n  \"hospital_id\": \"EDH-261065\",\n  \"patient_group\": \"B\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"date_needed\": \"26-12-2026\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "Read the cross-match report",
+          "type": "extract",
+          "start": 1798304956799,
+          "end": 1798304959909,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; patient blood group, the ABO letters only: O, A, B or AB), patient_rh (text; of the patient, Positive or Negative), component (text; the blood component), unit_number (a code written with no spaces; blood unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; unit blood group, the ABO letters only: O, A, B or AB), unit_rh (text; of the unit, Positive or Negative), result (text; the cross-match result: compatible or incompatible). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"cross-match report\",\n  \"name\": \"Deepa Iyer\",\n  \"hospital_id\": \"EDH-261065\",\n  \"patient_group\": \"B\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"unit_number\": \"EDH-26-048569\",\n  \"unit_group\": \"B\",\n  \"unit_rh\": \"Positive\",\n  \"result\": \"COMPATIBLE\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "Read the bag label",
+          "type": "extract",
+          "start": 1798304956799,
+          "end": 1798304960072,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), product (text; the product name in bold at the top), unit_number (a code written with no spaces; unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; the large letters, the ABO letters only: O, A, B or AB; null if any mark hides part of them), unit_rh (text; Positive or Negative), expires (a date written DD/MM/YYYY; Expires on), hiv (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hbsag (text; hepatitis B; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hcv (text; hepatitis C; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), syphilis (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), malaria (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"bag label\",\n  \"product\": \"FRESH FROZEN PLASMA\",\n  \"unit_number\": \"EDH-26-048569\",\n  \"unit_group\": \"B\",\n  \"unit_rh\": \"Positive\",\n  \"expires\": \"12/12/2027\",\n  \"hiv\": \"Non-reactive\",\n  \"hbsag\": \"Non-reactive\",\n  \"hcv\": \"Non-reactive\",\n  \"syphilis\": \"Non-reactive\",\n  \"malaria\": \"Not seen\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e4",
+          "title": "Read the wristband",
+          "type": "extract",
+          "start": 1798304959522,
+          "end": 1798304960970,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; wristband if this is a small patient identity band showing a name, an ID, age and ward; otherwise one of: request form, cross-match report, bag label, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the patient's ID, the letters and numbers printed after 'ID:'; null if any part of it is unreadable, never a guess). Use null for anything that is not on the page.",
+          "answer": "{\"paper\": \"wristband\", \"name\": \"Deepa Iyer\", \"hospital_id\": \"EDH-261065\"}",
+          "retries": 0
+        },
+        {
+          "block": "e5",
+          "title": "Second look at the bag label",
+          "type": "extract",
+          "start": 1798304959909,
+          "end": 1798304961400,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: label_colour (text; the background colour of the whole label, one word: blue, yellow, pink, white or other), group_smudged (true or false; true if a smudge, smear, stain, glare or tear touches the large blood group letters or the space right beside them, otherwise false). Use null for anything that is not on the page.",
+          "answer": "{\"label_colour\": \"pink\", \"group_smudged\": false}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Compare the papers",
+          "type": "check",
+          "start": 1798304961400,
+          "end": 1798304961402,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "r1",
+          "title": "Nurse and doctor decide",
+          "type": "review",
+          "start": 1798304961402,
+          "end": 1798304961402,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 7,
+    "file": "case-23.pdf",
+    "status": "needs_review",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "1",
+          "label": "All four papers are here equals true",
+          "status": "pass",
+          "detail": "All four papers are here is true."
+        },
+        {
+          "id": "2a",
+          "label": "Read the request form: hospital_id matches Read the cross-match report: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the cross-match report: hospital_id agree: EDH261071."
+        },
+        {
+          "id": "2b",
+          "label": "Read the request form: hospital_id matches Read the wristband: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the wristband: hospital_id agree: EDH261071."
+        },
+        {
+          "id": "2c",
+          "label": "Read the request form: name matches Read the cross-match report: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the cross-match report: name agree: Sanjay Mishra."
+        },
+        {
+          "id": "2d",
+          "label": "Read the request form: name matches Read the wristband: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the wristband: name agree: Sanjay Mishra."
+        },
+        {
+          "id": "3a",
+          "label": "Same bag number on the report and the bag equals true",
+          "status": "pass",
+          "detail": "Same bag number on the report and the bag is true."
+        },
+        {
+          "id": "3b",
+          "label": "Read the cross-match report: unit_number matches Read the bag label: unit_number",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_number and Read the bag label: unit_number agree: EDH26048572."
+        },
+        {
+          "id": "4a",
+          "label": "Patient's group is the same on the request and report equals true",
+          "status": "pass",
+          "detail": "Patient's group is the same on the request and report is true."
+        },
+        {
+          "id": "4b",
+          "label": "Read the cross-match report: unit_group matches Read the bag label: unit_group",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_group and Read the bag label: unit_group agree: A."
+        },
+        {
+          "id": "4c",
+          "label": "Read the cross-match report: unit_rh matches Read the bag label: unit_rh",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_rh and Read the bag label: unit_rh agree: Positive."
+        },
+        {
+          "id": "5a",
+          "label": "Group shown by the label colour: worked out",
+          "status": "pass",
+          "detail": "Group shown by the label colour was read: B."
+        },
+        {
+          "id": "5b",
+          "label": "Label colour fits the group on the bag and the report equals true",
+          "status": "fail",
+          "detail": "Label colour fits the group on the bag and the report is false, not true."
+        },
+        {
+          "id": "5c",
+          "label": "Blood group letters are not smudged equals true",
+          "status": "pass",
+          "detail": "Blood group letters are not smudged is true."
+        },
+        {
+          "id": "6",
+          "label": "This group is allowed for the patient equals true",
+          "status": "pass",
+          "detail": "This group is allowed for the patient is true."
+        },
+        {
+          "id": "7",
+          "label": "Cross-match is compatible equals true",
+          "status": "pass",
+          "detail": "Cross-match is compatible is true."
+        },
+        {
+          "id": "8",
+          "label": "Bag is in date on the day needed equals true",
+          "status": "pass",
+          "detail": "Bag is in date on the day needed is true."
+        },
+        {
+          "id": "9",
+          "label": "All five infection tests are printed and clear equals true",
+          "status": "pass",
+          "detail": "All five infection tests are printed and clear is true."
+        },
+        {
+          "id": "10",
+          "label": "Red cells on every paper equals true",
+          "status": "pass",
+          "detail": "Red cells on every paper is true."
+        },
+        {
+          "id": "stops",
+          "label": "Problems found is at most 0",
+          "status": "fail",
+          "detail": "Problems found is 1, not at most 0."
+        },
+        {
+          "id": "unsure",
+          "label": "Things a person must read is at most 0",
+          "status": "pass",
+          "detail": "Things a person must read is 0, at most 0."
+        },
+        {
+          "id": "verdict",
+          "label": "Last Check says: worked out",
+          "status": "pass",
+          "detail": "Last Check says was read: STOP."
+        }
+      ],
+      "figures": [
+        {
+          "label": "Problems found",
+          "value": "1"
+        },
+        {
+          "label": "Things a person must read",
+          "value": "0"
+        },
+        {
+          "label": "Last Check says",
+          "value": "STOP"
+        }
+      ],
+      "tables": [],
+      "outcome": {
+        "status": "reject",
+        "title": "Does not pass",
+        "summary": "2 of 21 checks failed: Label colour fits the group on the bag and the report equals true; Problems found is at most 0."
+      }
+    },
+    "facts": {
+      "e1": {
+        "paper": "request form",
+        "name": "Sanjay Mishra",
+        "hospital_id": "EDH261071",
+        "patient_group": "A",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "date_needed": "26/12/2026"
+      },
+      "e2": {
+        "paper": "cross-match report",
+        "name": "Sanjay Mishra",
+        "hospital_id": "EDH261071",
+        "patient_group": "A",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "unit_number": "EDH26048572",
+        "unit_group": "A",
+        "unit_rh": "Positive",
+        "result": "COMPATIBLE"
+      },
+      "e3": {
+        "paper": "bag label",
+        "product": "PACKED RED BLOOD CELLS",
+        "unit_number": "EDH26048572",
+        "unit_group": "A",
+        "unit_rh": "Positive",
+        "expires": "23/01/2027",
+        "hiv": "Non-reactive",
+        "hbsag": "Non-reactive",
+        "hcv": "Non-reactive",
+        "syphilis": "Non-reactive",
+        "malaria": "Not seen"
+      },
+      "e4": {
+        "paper": "wristband",
+        "name": "Sanjay Mishra",
+        "hospital_id": "EDH261071"
+      },
+      "e5": {
+        "label_colour": "pink",
+        "group_smudged": false
+      },
+      "c1": {
+        "stops": 1,
+        "unsure": 0,
+        "verdict": "STOP"
+      },
+      "r1": {
+        "approved": null,
+        "outcome": "review",
+        "edited": []
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-23.pdf",
+      "startedAt": 1798304960826,
+      "endedAt": 1798304966702,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798304960826,
+          "end": 1798304962419,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the request form",
+          "type": "extract",
+          "start": 1798304962419,
+          "end": 1798304964193,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; the ABO letters only: O, A, B or AB), patient_rh (text; Positive or Negative), component (text; the blood component needed), date_needed (a date written DD/MM/YYYY; Date needed). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"request form\",\n  \"name\": \"Sanjay Mishra\",\n  \"hospital_id\": \"EDH-261071\",\n  \"patient_group\": \"A\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"date_needed\": \"26-12-2026\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "Read the cross-match report",
+          "type": "extract",
+          "start": 1798304962419,
+          "end": 1798304964308,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; patient blood group, the ABO letters only: O, A, B or AB), patient_rh (text; of the patient, Positive or Negative), component (text; the blood component), unit_number (a code written with no spaces; blood unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; unit blood group, the ABO letters only: O, A, B or AB), unit_rh (text; of the unit, Positive or Negative), result (text; the cross-match result: compatible or incompatible). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"cross-match report\",\n  \"name\": \"Sanjay Mishra\",\n  \"hospital_id\": \"EDH-261071\",\n  \"patient_group\": \"A\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"unit_number\": \"EDH-26-048572\",\n  \"unit_group\": \"A\",\n  \"unit_rh\": \"Positive\",\n  \"result\": \"COMPATIBLE\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "Read the bag label",
+          "type": "extract",
+          "start": 1798304962419,
+          "end": 1798304964312,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), product (text; the product name in bold at the top), unit_number (a code written with no spaces; unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; the large letters, the ABO letters only: O, A, B or AB; null if any mark hides part of them), unit_rh (text; Positive or Negative), expires (a date written DD/MM/YYYY; Expires on), hiv (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hbsag (text; hepatitis B; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hcv (text; hepatitis C; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), syphilis (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), malaria (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"bag label\",\n  \"product\": \"PACKED RED BLOOD CELLS\",\n  \"unit_number\": \"EDH-26-048572\",\n  \"unit_group\": \"A\",\n  \"unit_rh\": \"Positive\",\n  \"expires\": \"23/01/2027\",\n  \"hiv\": \"Non-reactive\",\n  \"hbsag\": \"Non-reactive\",\n  \"hcv\": \"Non-reactive\",\n  \"syphilis\": \"Non-reactive\",\n  \"malaria\": \"Not seen\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e4",
+          "title": "Read the wristband",
+          "type": "extract",
+          "start": 1798304964193,
+          "end": 1798304966355,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; wristband if this is a small patient identity band showing a name, an ID, age and ward; otherwise one of: request form, cross-match report, bag label, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the patient's ID, the letters and numbers printed after 'ID:'; null if any part of it is unreadable, never a guess). Use null for anything that is not on the page.",
+          "answer": "{\"paper\": \"wristband\", \"name\": \"Sanjay Mishra\", \"hospital_id\": \"EDH-261071\"}",
+          "retries": 0
+        },
+        {
+          "block": "e5",
+          "title": "Second look at the bag label",
+          "type": "extract",
+          "start": 1798304964308,
+          "end": 1798304966701,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: label_colour (text; the background colour of the whole label, one word: blue, yellow, pink, white or other), group_smudged (true or false; true if a smudge, smear, stain, glare or tear touches the large blood group letters or the space right beside them, otherwise false). Use null for anything that is not on the page.",
+          "answer": "{\"label_colour\": \"pink\", \"group_smudged\": false}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Compare the papers",
+          "type": "check",
+          "start": 1798304966701,
+          "end": 1798304966702,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "r1",
+          "title": "Nurse and doctor decide",
+          "type": "review",
+          "start": 1798304966702,
+          "end": 1798304966702,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 8,
+    "file": "case-24.pdf",
+    "status": "needs_review",
+    "error": null,
+    "decision": {
+      "rules": [
+        {
+          "id": "1",
+          "label": "All four papers are here equals true",
+          "status": "pass",
+          "detail": "All four papers are here is true."
+        },
+        {
+          "id": "2a",
+          "label": "Read the request form: hospital_id matches Read the cross-match report: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the cross-match report: hospital_id agree: EDH261077."
+        },
+        {
+          "id": "2b",
+          "label": "Read the request form: hospital_id matches Read the wristband: hospital_id",
+          "status": "pass",
+          "detail": "Read the request form: hospital_id and Read the wristband: hospital_id agree: EDH261077."
+        },
+        {
+          "id": "2c",
+          "label": "Read the request form: name matches Read the cross-match report: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the cross-match report: name agree: Rekha Pillai."
+        },
+        {
+          "id": "2d",
+          "label": "Read the request form: name matches Read the wristband: name",
+          "status": "pass",
+          "detail": "Read the request form: name and Read the wristband: name agree: Rekha Pillai."
+        },
+        {
+          "id": "3a",
+          "label": "Same bag number on the report and the bag equals true",
+          "status": "fail",
+          "detail": "Same bag number on the report and the bag is false, not true."
+        },
+        {
+          "id": "3b",
+          "label": "Read the cross-match report: unit_number matches Read the bag label: unit_number",
+          "status": "flag",
+          "detail": "Read the cross-match report: unit_number is EDH26048586 but Read the bag label: unit_number is EDH26048580."
+        },
+        {
+          "id": "4a",
+          "label": "Patient's group is the same on the request and report equals true",
+          "status": "pass",
+          "detail": "Patient's group is the same on the request and report is true."
+        },
+        {
+          "id": "4b",
+          "label": "Read the cross-match report: unit_group matches Read the bag label: unit_group",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_group and Read the bag label: unit_group agree: O."
+        },
+        {
+          "id": "4c",
+          "label": "Read the cross-match report: unit_rh matches Read the bag label: unit_rh",
+          "status": "pass",
+          "detail": "Read the cross-match report: unit_rh and Read the bag label: unit_rh agree: Positive."
+        },
+        {
+          "id": "5a",
+          "label": "Group shown by the label colour: worked out",
+          "status": "pass",
+          "detail": "Group shown by the label colour was read: O."
+        },
+        {
+          "id": "5b",
+          "label": "Label colour fits the group on the bag and the report equals true",
+          "status": "pass",
+          "detail": "Label colour fits the group on the bag and the report is true."
+        },
+        {
+          "id": "5c",
+          "label": "Blood group letters are not smudged equals true",
+          "status": "pass",
+          "detail": "Blood group letters are not smudged is true."
+        },
+        {
+          "id": "6",
+          "label": "This group is allowed for the patient equals true",
+          "status": "pass",
+          "detail": "This group is allowed for the patient is true."
+        },
+        {
+          "id": "7",
+          "label": "Cross-match is compatible equals true",
+          "status": "pass",
+          "detail": "Cross-match is compatible is true."
+        },
+        {
+          "id": "8",
+          "label": "Bag is in date on the day needed equals true",
+          "status": "pass",
+          "detail": "Bag is in date on the day needed is true."
+        },
+        {
+          "id": "9",
+          "label": "All five infection tests are printed and clear equals true",
+          "status": "pass",
+          "detail": "All five infection tests are printed and clear is true."
+        },
+        {
+          "id": "10",
+          "label": "Red cells on every paper equals true",
+          "status": "pass",
+          "detail": "Red cells on every paper is true."
+        },
+        {
+          "id": "stops",
+          "label": "Problems found is at most 0",
+          "status": "fail",
+          "detail": "Problems found is 1, not at most 0."
+        },
+        {
+          "id": "unsure",
+          "label": "Things a person must read is at most 0",
+          "status": "pass",
+          "detail": "Things a person must read is 0, at most 0."
+        },
+        {
+          "id": "verdict",
+          "label": "Last Check says: worked out",
+          "status": "pass",
+          "detail": "Last Check says was read: STOP."
+        }
+      ],
+      "figures": [
+        {
+          "label": "Problems found",
+          "value": "1"
+        },
+        {
+          "label": "Things a person must read",
+          "value": "0"
+        },
+        {
+          "label": "Last Check says",
+          "value": "STOP"
+        }
+      ],
+      "tables": [],
+      "outcome": {
+        "status": "reject",
+        "title": "Does not pass",
+        "summary": "2 of 21 checks failed: Same bag number on the report and the bag equals true; Problems found is at most 0."
+      }
+    },
+    "facts": {
+      "e1": {
+        "paper": "request form",
+        "name": "Rekha Pillai",
+        "hospital_id": "EDH261077",
+        "patient_group": "O",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "date_needed": "26/12/2026"
+      },
+      "e2": {
+        "paper": "cross-match report",
+        "name": "Rekha Pillai",
+        "hospital_id": "EDH261077",
+        "patient_group": "O",
+        "patient_rh": "Positive",
+        "component": "Packed Red Blood Cells",
+        "unit_number": "EDH26048586",
+        "unit_group": "O",
+        "unit_rh": "Positive",
+        "result": "COMPATIBLE"
+      },
+      "e3": {
+        "paper": "bag label",
+        "product": "PACKED RED BLOOD CELLS",
+        "unit_number": "EDH26048580",
+        "unit_group": "O",
+        "unit_rh": "Positive",
+        "expires": "23/01/2027",
+        "hiv": "Non-reactive",
+        "hbsag": "Non-reactive",
+        "hcv": "Non-reactive",
+        "syphilis": "Non-reactive",
+        "malaria": "Not seen"
+      },
+      "e4": {
+        "paper": "wristband",
+        "name": "Rekha Pillai",
+        "hospital_id": "EDH261077"
+      },
+      "e5": {
+        "label_colour": "blue",
+        "group_smudged": false
+      },
+      "c1": {
+        "stops": 1,
+        "unsure": 0,
+        "verdict": "STOP"
+      },
+      "r1": {
+        "approved": null,
+        "outcome": "review",
+        "edited": []
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-24.pdf",
+      "startedAt": 1798304961405,
+      "endedAt": 1798304967269,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798304961405,
+          "end": 1798304963127,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Read the request form",
+          "type": "extract",
+          "start": 1798304963127,
+          "end": 1798304965485,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; the ABO letters only: O, A, B or AB), patient_rh (text; Positive or Negative), component (text; the blood component needed), date_needed (a date written DD/MM/YYYY; Date needed). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"request form\",\n  \"name\": \"Rekha Pillai\",\n  \"hospital_id\": \"EDH-261077\",\n  \"patient_group\": \"O\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"date_needed\": \"26-12-2026\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e2",
+          "title": "Read the cross-match report",
+          "type": "extract",
+          "start": 1798304963127,
+          "end": 1798304965834,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the hospital ID exactly as printed; null if any part of it is unreadable, never a guess), patient_group (text; patient blood group, the ABO letters only: O, A, B or AB), patient_rh (text; of the patient, Positive or Negative), component (text; the blood component), unit_number (a code written with no spaces; blood unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; unit blood group, the ABO letters only: O, A, B or AB), unit_rh (text; of the unit, Positive or Negative), result (text; the cross-match result: compatible or incompatible). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"cross-match report\",\n  \"name\": \"Rekha Pillai\",\n  \"hospital_id\": \"EDH-261077\",\n  \"patient_group\": \"O\",\n  \"patient_rh\": \"Positive\",\n  \"component\": \"Packed Red Blood Cells\",\n  \"unit_number\": \"EDH-26-048586\",\n  \"unit_group\": \"O\",\n  \"unit_rh\": \"Positive\",\n  \"result\": \"COMPATIBLE\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e3",
+          "title": "Read the bag label",
+          "type": "extract",
+          "start": 1798304963127,
+          "end": 1798304965968,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; what this page is, one of: request form, cross-match report, bag label, wristband, other), product (text; the product name in bold at the top), unit_number (a code written with no spaces; unit number, every character as printed; null if any part of it is unreadable, never a guess), unit_group (text; the large letters, the ABO letters only: O, A, B or AB; null if any mark hides part of them), unit_rh (text; Positive or Negative), expires (a date written DD/MM/YYYY; Expires on), hiv (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hbsag (text; hepatitis B; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), hcv (text; hepatitis C; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), syphilis (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label), malaria (text; the result printed for this test only, even when two tests share one line; null if this test is not printed on the label). Use null for anything that is not on the page.",
+          "answer": "```json\n{\n  \"paper\": \"bag label\",\n  \"product\": \"PACKED RED BLOOD CELLS\",\n  \"unit_number\": \"EDH-26-048580\",\n  \"unit_group\": \"O\",\n  \"unit_rh\": \"Positive\",\n  \"expires\": \"23-01-2027\",\n  \"hiv\": \"Non-reactive\",\n  \"hbsag\": \"Non-reactive\",\n  \"hcv\": \"Non-reactive\",\n  \"syphilis\": \"Non-reactive\",\n  \"malaria\": \"Not seen\"\n}\n```",
+          "retries": 0
+        },
+        {
+          "block": "e4",
+          "title": "Read the wristband",
+          "type": "extract",
+          "start": 1798304965485,
+          "end": 1798304966833,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: paper (text; wristband if this is a small patient identity band showing a name, an ID, age and ward; otherwise one of: request form, cross-match report, bag label, other), name (text; the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess), hospital_id (a code written with no spaces; the patient's ID, the letters and numbers printed after 'ID:'; null if any part of it is unreadable, never a guess). Use null for anything that is not on the page.",
+          "answer": "{\"paper\": \"wristband\", \"name\": \"Rekha Pillai\", \"hospital_id\": \"EDH-261077\"}",
+          "retries": 0
+        },
+        {
+          "block": "e5",
+          "title": "Second look at the bag label",
+          "type": "extract",
+          "start": 1798304965834,
+          "end": 1798304967268,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: label_colour (text; the background colour of the whole label, one word: blue, yellow, pink, white or other), group_smudged (true or false; true if a smudge, smear, stain, glare or tear touches the large blood group letters or the space right beside them, otherwise false). Use null for anything that is not on the page.",
+          "answer": "{\"label_colour\": \"blue\", \"group_smudged\": false}",
+          "retries": 0
+        },
+        {
+          "block": "c1",
+          "title": "Compare the papers",
+          "type": "check",
+          "start": 1798304967268,
+          "end": 1798304967269,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "r1",
+          "title": "Nurse and doctor decide",
+          "type": "review",
+          "start": 1798304967269,
+          "end": 1798304967269,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        }
+      ]
+    }
+  }
+]

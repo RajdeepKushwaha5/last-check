@@ -1,0 +1,647 @@
+[
+  {
+    "id": "case-401",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no HIV result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 21,
+    "patient": {
+      "name": "Suresh Saxena",
+      "id": "26/006078",
+      "age_sex": "43 / M",
+      "ward": "ICU",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "Packed Cell",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "CH096615",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "CH096615",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "18-12-2026",
+      "expires": "29-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "HIV"
+      ]
+    }
+  },
+  {
+    "id": "case-402",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no HBsAg result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 22,
+    "photo": "phone",
+    "patient": {
+      "name": "Pradeep Mishra",
+      "id": "007725D",
+      "age_sex": "42 / F",
+      "ward": "Surgical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "27-12-2026",
+      "component": "Red Blood Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "V26 070418",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "27-12-2026"
+    },
+    "bag": {
+      "unit_number": "V26 070418",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "02-12-2026",
+      "expires": "13-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "HBsAg"
+      ]
+    }
+  },
+  {
+    "id": "case-403",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no Malaria result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 24,
+    "photo": "dim",
+    "patient": {
+      "name": "Priya Pawar",
+      "id": "WCH-26-06470",
+      "age_sex": "75 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "Packed RBC",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "WB061457",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "WB061457",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "01-12-2026",
+      "expires": "12-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "Malaria"
+      ]
+    }
+  },
+  {
+    "id": "case-404",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no HIV result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 25,
+    "patient": {
+      "name": "Anil Varma",
+      "id": "CA/006584",
+      "age_sex": "67 / F",
+      "ward": "Orthopaedic Ward",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "26C096103",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "26C096103",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "21-12-2026",
+      "expires": "01-02-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "HIV"
+      ]
+    }
+  },
+  {
+    "id": "case-405",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no HCV result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 26,
+    "photo": "phone",
+    "patient": {
+      "name": "Sheela Solanki",
+      "id": "04367/2026",
+      "age_sex": "31 / F",
+      "ward": "Medical Ward 2",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Packed Red Cells",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "DHH038375",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "DHH038375",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "05-12-2026",
+      "expires": "16-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "HCV"
+      ]
+    }
+  },
+  {
+    "id": "case-406",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no Syphilis result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 27,
+    "photo": "dim",
+    "patient": {
+      "name": "Ritu Shetty",
+      "id": "MR00004999",
+      "age_sex": "63 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "03-01-2027",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "ETH-26-096490",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "03-01-2027"
+    },
+    "bag": {
+      "unit_number": "ETH-26-096490",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "24-12-2026",
+      "expires": "04-02-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "Syphilis"
+      ]
+    }
+  },
+  {
+    "id": "case-407",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no HIV result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 28,
+    "patient": {
+      "name": "Jitendra Chopra",
+      "id": "IPD-007036",
+      "age_sex": "30 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "M060565",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "M060565",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "08-12-2026",
+      "expires": "19-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "HIV"
+      ]
+    }
+  },
+  {
+    "id": "case-408",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no HCV result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 29,
+    "photo": "phone",
+    "patient": {
+      "name": "Sandeep Sinha",
+      "id": "AD0004034",
+      "age_sex": "57 / M",
+      "ward": "Medical Ward 1",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "26-12-2026",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Anaemia"
+    },
+    "report": {
+      "unit_number": "S-0036974",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "26-12-2026"
+    },
+    "bag": {
+      "unit_number": "S-0036974",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "24-11-2026",
+      "expires": "05-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "HCV"
+      ]
+    }
+  },
+  {
+    "id": "case-409",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no HBsAg result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 30,
+    "photo": "dim",
+    "patient": {
+      "name": "Babita Saxena",
+      "id": "EC01.0003140",
+      "age_sex": "70 / F",
+      "ward": "Medical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "27-12-2026",
+      "component": "Packed Red Blood Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "C1026 26 075890",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "27-12-2026"
+    },
+    "bag": {
+      "unit_number": "C1026 26 075890",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "14-12-2026",
+      "expires": "25-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "HBsAg"
+      ]
+    }
+  },
+  {
+    "id": "case-410",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no Malaria result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 23,
+    "patient": {
+      "name": "Ritu Malik",
+      "id": "IP009285",
+      "age_sex": "49 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "PCV",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "RH/97037/2026",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "RH/97037/2026",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "02-12-2026",
+      "expires": "13-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "Malaria"
+      ]
+    }
+  },
+  {
+    "id": "case-411",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 27,
+    "photo": "phone",
+    "patient": {
+      "name": "Manoj Pawar",
+      "id": "MR00003500",
+      "age_sex": "33 / F",
+      "ward": "ICU",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "04-01-2027",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "ETH-26-089723",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "04-01-2027"
+    },
+    "bag": {
+      "unit_number": "ETH-26-089723",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "31-12-2026",
+      "expires": "11-02-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-412",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 27,
+    "photo": "dim",
+    "patient": {
+      "name": "Amrita Solanki",
+      "id": "MR00003055",
+      "age_sex": "42 / M",
+      "ward": "Medical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "ETH-26-069718",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "ETH-26-069718",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "29-11-2026",
+      "expires": "10-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-413",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 27,
+    "patient": {
+      "name": "Manoj Thakur",
+      "id": "MR00003957",
+      "age_sex": "55 / M",
+      "ward": "ICU",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "ETH-26-031416",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "ETH-26-031416",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "12-12-2026",
+      "expires": "23-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-414",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 29,
+    "photo": "phone",
+    "patient": {
+      "name": "Aarti Naidu",
+      "id": "AD0009742",
+      "age_sex": "30 / M",
+      "ward": "Medical Ward 1",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "04-01-2027",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "S-0087247",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "04-01-2027"
+    },
+    "bag": {
+      "unit_number": "S-0087247",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "02-01-2027",
+      "expires": "13-02-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-415",
+    "about": "Check after the final test.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 25,
+    "photo": "dim",
+    "patient": {
+      "name": "Neelam Hegde",
+      "id": "CA/005526",
+      "age_sex": "33 / F",
+      "ward": "Orthopaedic Ward",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "26C045680",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "26C045680",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "29-12-2026",
+      "expires": "09-02-2027",
+      "smudged_group": false
+    }
+  }
+]

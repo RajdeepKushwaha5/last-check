@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Check: make your own pack</title>
+<meta name="description" content="Type a made-up patient, hide a mistake, and get four papers to test Last Check with.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="make.css">
+</head>
+<body>
+<div class="bar">
+  <p class="brand"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2Q28 17 28 23a12 11 0 0 1-24 0Q4 17 16 2Z" fill="#c62f35" stroke="#1f2a33" stroke-width="2.500"/><path d="M10 23l4 5 8-10" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></svg>Last Check</p>
+  <a class="back" href="index.html">See the saved packs</a>
+</div>
+<header class="top">
+  <div>
+    <h1>Test it yourself. <span>Hide a mistake.</span></h1>
+    <p class="lead">Type a made-up patient, choose a mistake, and get four papers in one PDF. Then see if Last Check finds it.</p>
+  </div>
+</header>
+<main>
+  <div class="maker">
+    <section class="card" aria-label="Your pack">
+      <form id="pack-form" autocomplete="off" novalidate>
+        <label>Patient's name (made up)<input name="name" maxlength="28" autocomplete="off"></label>
+        <div class="pair">
+          <label>Age<input name="age" type="number" min="1" max="99"></label>
+          <label>Sex<select name="sex"><option>F</option><option>M</option></select></label>
+        </div>
+        <label>Patient number<input name="id" maxlength="16"></label>
+        <label>Bag number<input name="unit" maxlength="16"></label>
+        <label>Patient's blood group<select name="group" id="group"></select></label>
+        <label id="mistake-row">Mistake to hide<select name="mistake" id="mistake"></select></label>
+        <fieldset><legend>Look</legend>
+          <label><input type="radio" name="look" value="scan" checked>Clean scan</label>
+          <label><input type="radio" name="look" value="photo">Phone photo</label>
+        </fieldset>
+        <p class="problem" id="problem" role="alert"></p>
+        <div class="buttons">
+          <button type="submit" class="primary" id="download">Download the PDF</button>
+          <button type="button" id="surprise">Surprise me</button>
+        </div>
+        <p id="saved" role="status"></p>
+      </form>
+    </section>
+    <section id="result" aria-label="The four papers">
+      <div id="papers"></div>
+      <p id="answer" tabindex="-1">The right answer: <b id="answer-verdict"></b><span id="answer-why"></span></p>
+      <button type="button" id="reveal" hidden>Show the right answer</button>
+    </section>
+  </div>
+  <section class="card" aria-labelledby="run-title">
+    <h2 id="run-title">Run it</h2>
+    <ol class="steps">
+      <li>Import <b>last-check.workflow.json</b> in the BharatGen Playground.</li>
+      <li>Give it the PDF you downloaded. One pack uses 25 to 45 credits.</li>
+      <li>Compare its answer with the right answer on this page.</li>
+    </ol>
+  </section>
+</main>
+<footer>
+  <p><strong>Do not type a real patient's details.</strong> The papers are made in your browser and this page sends nothing anywhere, but files you give the Playground may be used for training.</p>
+</footer>
+<script src="pack-logic.js"></script>
+<script src="pack-pdf.js"></script>
+<script src="pack-paper.js"></script>
+<script src="make.js"></script>
+</body>
+</html>

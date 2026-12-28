@@ -1,0 +1,926 @@
+{
+  "id": "lastcheck1",
+  "name": "Last Check",
+  "version": 2,
+  "real": [],
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Transfusion papers",
+      "after": [],
+      "type": "document",
+      "expected": "one file: request form, cross-match report, bag label, wristband, in that order",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "batch": true,
+      "onError": {
+        "mode": "stop",
+        "retries": 3
+      }
+    },
+    {
+      "id": "e1",
+      "title": "Read the request form",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "choose",
+        "list": "1"
+      },
+      "fields": [
+        {
+          "key": "paper",
+          "kind": "str",
+          "hint": "what this page is, one of: request form (also called requisition), cross-match report (also called compatibility report), bag label, wristband, other"
+        },
+        {
+          "key": "name",
+          "kind": "str",
+          "hint": "the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "hospital_id",
+          "kind": "code",
+          "hint": "the patient's own number at this hospital, whatever it is called (UHID, CR No., MRD No., IP No., Hospital No., Reg. No., ID). If two are printed, take the UHID or CR No. Not the hospital's own registration or licence number, lab number or bag number. Every letter, slash, dash and digit as printed; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "other_id",
+          "kind": "code",
+          "hint": "a second number for the same patient, if this form prints two (such as an IP No. beside a UHID or a medical ID): the one not given above. Not a phone, licence, lab or bag number; null if there is only one"
+        },
+        {
+          "key": "patient_group",
+          "kind": "str",
+          "hint": "the ABO letters only: O, A, B or AB"
+        },
+        {
+          "key": "patient_rh",
+          "kind": "str",
+          "hint": "the Rh type: Positive (also printed Pos, + or +ve) or Negative (also Neg, - or -ve). It is often printed right after the ABO letters, as in B Pos"
+        },
+        {
+          "key": "patient_group_full",
+          "kind": "str",
+          "hint": "the whole blood group, copied exactly as printed or written, letters and Rh together, with any + or - sign, such as B Pos, A +ve, O Negative or AB -ve; null if it is empty or unreadable"
+        },
+        {
+          "key": "component",
+          "kind": "str",
+          "hint": "the blood component that is ticked, circled, filled in or given a number of units"
+        },
+        {
+          "key": "date_needed",
+          "kind": "date",
+          "hint": "the date the blood is needed or required; if none is printed, the date on the form"
+        },
+        {
+          "key": "age",
+          "kind": "str",
+          "hint": "the patient's age in years, number only; null if not printed"
+        },
+        {
+          "key": "sex",
+          "kind": "str",
+          "hint": "M or F; null if not printed"
+        },
+        {
+          "key": "colour_ink",
+          "kind": "bool",
+          "hint": "true if any writing, stamp, logo or line on this page is blue, red, green or another colour, false if everything is black, white or grey"
+        }
+      ],
+      "tables": [],
+      "onError": {
+        "mode": "continue",
+        "retries": 3
+      },
+      "when": null
+    },
+    {
+      "id": "e2",
+      "title": "Read the cross-match report",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "choose",
+        "list": "2"
+      },
+      "fields": [
+        {
+          "key": "paper",
+          "kind": "str",
+          "hint": "what this page is, one of: request form (also called requisition), cross-match report (also called compatibility report), bag label, wristband, other"
+        },
+        {
+          "key": "name",
+          "kind": "str",
+          "hint": "the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "hospital_id",
+          "kind": "code",
+          "hint": "the patient's own number at this hospital, whatever it is called (UHID, CR No., MRD No., IP No., Hospital No., Reg. No., ID). If two are printed, take the UHID or CR No. Not the hospital's own registration or licence number, lab number or bag number. Every letter, slash, dash and digit as printed; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "patient_group",
+          "kind": "str",
+          "hint": "patient blood group, the ABO letters only: O, A, B or AB"
+        },
+        {
+          "key": "patient_rh",
+          "kind": "str",
+          "hint": "of the patient, the Rh type: Positive (also printed Pos, + or +ve) or Negative (also Neg, - or -ve). It is often printed right after the ABO letters, as in B Pos"
+        },
+        {
+          "key": "patient_group_full",
+          "kind": "str",
+          "hint": "the patient's whole blood group, copied exactly as printed or written, letters and Rh together, with any + or - sign, such as B Pos, A +ve, O Negative or AB -ve; null if it is empty or unreadable"
+        },
+        {
+          "key": "component",
+          "kind": "str",
+          "hint": "the blood component"
+        },
+        {
+          "key": "unit_number",
+          "kind": "code",
+          "hint": "number of the blood unit or donor bag, not the segment, issue or lab number; every character as printed; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "unit_group",
+          "kind": "str",
+          "hint": "unit blood group, the ABO letters only: O, A, B or AB"
+        },
+        {
+          "key": "unit_rh",
+          "kind": "str",
+          "hint": "of the unit, the Rh type: Positive (also printed Pos, + or +ve) or Negative (also Neg, - or -ve). It is often printed right after the ABO letters, as in B Pos"
+        },
+        {
+          "key": "unit_group_full",
+          "kind": "str",
+          "hint": "the whole blood group of the unit or bag, copied exactly as printed or written, letters and Rh together, with any + or - sign, such as B Pos, A +ve, O Negative or AB -ve; null if it is empty or unreadable"
+        },
+        {
+          "key": "result",
+          "kind": "str",
+          "hint": "the cross-match result for this bag, one word: Compatible or Incompatible. If there is a Compatible column with Yes and No, a mark under No means Incompatible"
+        }
+      ],
+      "tables": [],
+      "onError": {
+        "mode": "continue",
+        "retries": 3
+      },
+      "when": null
+    },
+    {
+      "id": "e3",
+      "title": "Read the bag label",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "choose",
+        "list": "3"
+      },
+      "fields": [
+        {
+          "key": "paper",
+          "kind": "str",
+          "hint": "what this page is, one of: request form (also called requisition), cross-match report (also called compatibility report), bag label, wristband, other"
+        },
+        {
+          "key": "product",
+          "kind": "str",
+          "hint": "the product name in bold at the top"
+        },
+        {
+          "key": "unit_number",
+          "kind": "code",
+          "hint": "number of the blood unit or bag, not the segment, donor or licence number; every character as printed; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "unit_group",
+          "kind": "str",
+          "hint": "the large letters, the ABO letters only: O, A, B or AB; null if any mark hides part of them"
+        },
+        {
+          "key": "unit_rh",
+          "kind": "str",
+          "hint": "the Rh type: Positive (also printed Pos, + or +ve) or Negative (also Neg, - or -ve). It is often printed right after the ABO letters, as in B Pos"
+        },
+        {
+          "key": "expires",
+          "kind": "date",
+          "hint": "Expires on"
+        },
+        {
+          "key": "hiv",
+          "kind": "str",
+          "hint": "the result printed for this test. One result printed after a list of tests counts for every test in that list; null if this test is not named on the label"
+        },
+        {
+          "key": "hbsag",
+          "kind": "str",
+          "hint": "hepatitis B; the result printed for this test. One result printed after a list of tests counts for every test in that list; null if this test is not named on the label"
+        },
+        {
+          "key": "hcv",
+          "kind": "str",
+          "hint": "hepatitis C; the result printed for this test. One result printed after a list of tests counts for every test in that list; null if this test is not named on the label"
+        },
+        {
+          "key": "syphilis",
+          "kind": "str",
+          "hint": "also called VDRL, RPR or TPHA; the result printed for this test. One result printed after a list of tests counts for every test in that list; null if this test is not named on the label"
+        },
+        {
+          "key": "malaria",
+          "kind": "str",
+          "hint": "also called MP or malarial parasite; the result printed for this test. One result printed after a list of tests counts for every test in that list; null if this test is not named on the label"
+        }
+      ],
+      "tables": [],
+      "onError": {
+        "mode": "continue",
+        "retries": 3
+      },
+      "when": null
+    },
+    {
+      "id": "e4",
+      "title": "Read the wristband",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "choose",
+        "list": "4"
+      },
+      "fields": [
+        {
+          "key": "paper",
+          "kind": "str",
+          "hint": "one of: wristband, request form, cross-match report, bag label, other. A wristband is a narrow strip with the patient's name, hospital number, age and ward"
+        },
+        {
+          "key": "name",
+          "kind": "str",
+          "hint": "the patient's name without Mr. or Mrs.; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "hospital_id",
+          "kind": "code",
+          "hint": "the patient's own number at this hospital, whatever it is called (UHID, CR No., MRD No., IP No., Hospital No., Reg. No., ID). If two are printed, take the UHID or CR No. Not the hospital's own registration or licence number, lab number or bag number. Every letter, slash, dash and digit as printed; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "band_number",
+          "kind": "code",
+          "hint": "the number printed on the band after words such as ID, ID No., UHID, Reg. No., CR No., MRD No. or IP No.: every letter, slash, dash and digit as printed; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "age",
+          "kind": "str",
+          "hint": "the patient's age in years, number only; null if not printed"
+        },
+        {
+          "key": "sex",
+          "kind": "str",
+          "hint": "M or F; null if not printed"
+        }
+      ],
+      "tables": [],
+      "onError": {
+        "mode": "continue",
+        "retries": 3
+      },
+      "when": null
+    },
+    {
+      "id": "e5",
+      "title": "Second look at the bag label",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "choose",
+        "list": "3"
+      },
+      "fields": [
+        {
+          "key": "label_colour",
+          "kind": "str",
+          "hint": "the background colour of the whole label, one word: blue, yellow, pink, white, grey or other"
+        },
+        {
+          "key": "group_smudged",
+          "kind": "bool",
+          "hint": "true if a smudge, smear, stain, glare or tear touches the large blood group letters or the space right beside them, otherwise false"
+        },
+        {
+          "key": "black_and_white",
+          "kind": "bool",
+          "hint": "true if this picture is a black and white photocopy or a grey scan with no colour anywhere, false if any part of the picture has colour"
+        }
+      ],
+      "tables": [],
+      "onError": {
+        "mode": "continue",
+        "retries": 3
+      },
+      "when": null
+    },
+    {
+      "id": "c0",
+      "title": "Is a second look needed?",
+      "after": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "id_again",
+          "label": "Look at the patient numbers again?",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(first(any(first(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))>=3&&len(digits(e2.hospital_id))>=3&&not(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(e2.hospital_id))==0)&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(e2.hospital_id))<=2&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(e2.hospital_id))>=0-2&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),1,3)==mid(e2.hospital_id,1,3)&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),len(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id))-2,3)==mid(e2.hospital_id,len(e2.hospital_id)-2,3),false)&&not(first(has(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),\"0000\")&&has(e2.hospital_id,\"0000\")&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),1,3)==mid(e2.hospital_id,1,3)&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(e2.hospital_id))<=1&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(e2.hospital_id))>=0-1&&digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id))-digits(e2.hospital_id)==0,false)),first(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))>=3&&len(digits(first(e4.hospital_id,e4.band_number)))>=3&&not(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(first(e4.hospital_id,e4.band_number)))==0)&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(first(e4.hospital_id,e4.band_number)))<=2&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(first(e4.hospital_id,e4.band_number)))>=0-2&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),1,3)==mid(first(e4.hospital_id,e4.band_number),1,3)&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),len(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id))-2,3)==mid(first(e4.hospital_id,e4.band_number),len(first(e4.hospital_id,e4.band_number))-2,3),false)&&not(first(has(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),\"0000\")&&has(first(e4.hospital_id,e4.band_number),\"0000\")&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),1,3)==mid(first(e4.hospital_id,e4.band_number),1,3)&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(first(e4.hospital_id,e4.band_number)))<=1&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(first(e4.hospital_id,e4.band_number)))>=0-1&&digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id))-digits(first(e4.hospital_id,e4.band_number))==0,false))),false),\"yes\",\"no\")",
+          "key": "id_again"
+        },
+        {
+          "id": "bag_again",
+          "label": "Look at the bag numbers again?",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(first(len(digits(e2.unit_number))>=3&&len(digits(e3.unit_number))>=3&&not(len(digits(e2.unit_number))-len(digits(e3.unit_number))==0)&&len(digits(e2.unit_number))-len(digits(e3.unit_number))<=2&&len(digits(e2.unit_number))-len(digits(e3.unit_number))>=0-2&&mid(e2.unit_number,1,3)==mid(e3.unit_number,1,3)&&mid(e2.unit_number,len(e2.unit_number)-2,3)==mid(e3.unit_number,len(e3.unit_number)-2,3),false),\"yes\",\"no\")",
+          "key": "bag_again"
+        },
+        {
+          "id": "rh_again",
+          "label": "Look at the blood groups again?",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(first(any(if(in(e1.patient_group,\"O\",\"A\",\"B\",\"AB\"),e1.patient_group,first(if(mid(e1.patient_group,1,2)==\"AB\"&&has(mid(e1.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e1.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e1.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e1.patient_group,1,1),null)))==if(in(e1.patient_group,\"O\",\"A\",\"B\",\"AB\"),e1.patient_group,first(if(mid(e1.patient_group,1,2)==\"AB\"&&has(mid(e1.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e1.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e1.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e1.patient_group,1,1),null)))&&not(first(if(first(if(has(e1.patient_rh,\"neg\",\"-ve\")||mid(e1.patient_rh,1,1)==\"-\",false,if(has(e1.patient_rh,\"pos\",\"+\"),true,null))==if(has(e1.patient_group_full,\"neg\",\"-ve\")||mid(e1.patient_group_full,1,1)==\"-\",false,if(has(e1.patient_group_full,\"pos\",\"+\"),true,null)),true)&&first(if(in(e1.patient_group,\"O\",\"A\",\"B\",\"AB\"),e1.patient_group,first(if(mid(e1.patient_group,1,2)==\"AB\"&&has(mid(e1.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e1.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e1.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e1.patient_group,1,1),null)))==if(in(e1.patient_group_full,\"O\",\"A\",\"B\",\"AB\"),e1.patient_group_full,first(if(mid(e1.patient_group_full,1,2)==\"AB\"&&has(mid(e1.patient_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e1.patient_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(e1.patient_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e1.patient_group_full,1,1),null))),true),first(if(has(e1.patient_rh,\"neg\",\"-ve\")||mid(e1.patient_rh,1,1)==\"-\",false,if(has(e1.patient_rh,\"pos\",\"+\"),true,null)),if(has(e1.patient_group_full,\"neg\",\"-ve\")||mid(e1.patient_group_full,1,1)==\"-\",false,if(has(e1.patient_group_full,\"pos\",\"+\"),true,null)),if(has(e1.patient_group,\"neg\",\"-ve\")||mid(e1.patient_group,1,1)==\"-\",false,if(has(e1.patient_group,\"pos\",\"+\"),true,null))),null)==if(first(if(has(e1.patient_rh,\"neg\",\"-ve\")||mid(e1.patient_rh,1,1)==\"-\",false,if(has(e1.patient_rh,\"pos\",\"+\"),true,null))==if(has(e1.patient_group_full,\"neg\",\"-ve\")||mid(e1.patient_group_full,1,1)==\"-\",false,if(has(e1.patient_group_full,\"pos\",\"+\"),true,null)),true)&&first(if(in(e1.patient_group,\"O\",\"A\",\"B\",\"AB\"),e1.patient_group,first(if(mid(e1.patient_group,1,2)==\"AB\"&&has(mid(e1.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e1.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e1.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e1.patient_group,1,1),null)))==if(in(e1.patient_group_full,\"O\",\"A\",\"B\",\"AB\"),e1.patient_group_full,first(if(mid(e1.patient_group_full,1,2)==\"AB\"&&has(mid(e1.patient_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e1.patient_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(e1.patient_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e1.patient_group_full,1,1),null))),true),first(if(has(e1.patient_rh,\"neg\",\"-ve\")||mid(e1.patient_rh,1,1)==\"-\",false,if(has(e1.patient_rh,\"pos\",\"+\"),true,null)),if(has(e1.patient_group_full,\"neg\",\"-ve\")||mid(e1.patient_group_full,1,1)==\"-\",false,if(has(e1.patient_group_full,\"pos\",\"+\"),true,null)),if(has(e1.patient_group,\"neg\",\"-ve\")||mid(e1.patient_group,1,1)==\"-\",false,if(has(e1.patient_group,\"pos\",\"+\"),true,null))),null),false)),if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))==if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))&&not(first(if(first(if(has(e2.patient_rh,\"neg\",\"-ve\")||mid(e2.patient_rh,1,1)==\"-\",false,if(has(e2.patient_rh,\"pos\",\"+\"),true,null))==if(has(e2.patient_group_full,\"neg\",\"-ve\")||mid(e2.patient_group_full,1,1)==\"-\",false,if(has(e2.patient_group_full,\"pos\",\"+\"),true,null)),true)&&first(if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))==if(in(e2.patient_group_full,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group_full,first(if(mid(e2.patient_group_full,1,2)==\"AB\"&&has(mid(e2.patient_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group_full,1,1),null))),true),first(if(has(e2.patient_rh,\"neg\",\"-ve\")||mid(e2.patient_rh,1,1)==\"-\",false,if(has(e2.patient_rh,\"pos\",\"+\"),true,null)),if(has(e2.patient_group_full,\"neg\",\"-ve\")||mid(e2.patient_group_full,1,1)==\"-\",false,if(has(e2.patient_group_full,\"pos\",\"+\"),true,null)),if(has(e2.patient_group,\"neg\",\"-ve\")||mid(e2.patient_group,1,1)==\"-\",false,if(has(e2.patient_group,\"pos\",\"+\"),true,null))),null)==if(first(if(has(e2.patient_rh,\"neg\",\"-ve\")||mid(e2.patient_rh,1,1)==\"-\",false,if(has(e2.patient_rh,\"pos\",\"+\"),true,null))==if(has(e2.patient_group_full,\"neg\",\"-ve\")||mid(e2.patient_group_full,1,1)==\"-\",false,if(has(e2.patient_group_full,\"pos\",\"+\"),true,null)),true)&&first(if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))==if(in(e2.patient_group_full,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group_full,first(if(mid(e2.patient_group_full,1,2)==\"AB\"&&has(mid(e2.patient_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group_full,1,1),null))),true),first(if(has(e2.patient_rh,\"neg\",\"-ve\")||mid(e2.patient_rh,1,1)==\"-\",false,if(has(e2.patient_rh,\"pos\",\"+\"),true,null)),if(has(e2.patient_group_full,\"neg\",\"-ve\")||mid(e2.patient_group_full,1,1)==\"-\",false,if(has(e2.patient_group_full,\"pos\",\"+\"),true,null)),if(has(e2.patient_group,\"neg\",\"-ve\")||mid(e2.patient_group,1,1)==\"-\",false,if(has(e2.patient_group,\"pos\",\"+\"),true,null))),null),false)),if(in(e2.unit_group,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group,first(if(mid(e2.unit_group,1,2)==\"AB\"&&has(mid(e2.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group,1,1),null)))==if(in(e2.unit_group,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group,first(if(mid(e2.unit_group,1,2)==\"AB\"&&has(mid(e2.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group,1,1),null)))&&not(first(if(first(if(has(e2.unit_rh,\"neg\",\"-ve\")||mid(e2.unit_rh,1,1)==\"-\",false,if(has(e2.unit_rh,\"pos\",\"+\"),true,null))==if(has(e2.unit_group_full,\"neg\",\"-ve\")||mid(e2.unit_group_full,1,1)==\"-\",false,if(has(e2.unit_group_full,\"pos\",\"+\"),true,null)),true)&&first(if(in(e2.unit_group,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group,first(if(mid(e2.unit_group,1,2)==\"AB\"&&has(mid(e2.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group,1,1),null)))==if(in(e2.unit_group_full,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group_full,first(if(mid(e2.unit_group_full,1,2)==\"AB\"&&has(mid(e2.unit_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group_full,1,1),null))),true),first(if(has(e2.unit_rh,\"neg\",\"-ve\")||mid(e2.unit_rh,1,1)==\"-\",false,if(has(e2.unit_rh,\"pos\",\"+\"),true,null)),if(has(e2.unit_group_full,\"neg\",\"-ve\")||mid(e2.unit_group_full,1,1)==\"-\",false,if(has(e2.unit_group_full,\"pos\",\"+\"),true,null)),if(has(e2.unit_group,\"neg\",\"-ve\")||mid(e2.unit_group,1,1)==\"-\",false,if(has(e2.unit_group,\"pos\",\"+\"),true,null))),null)==if(first(if(has(e2.unit_rh,\"neg\",\"-ve\")||mid(e2.unit_rh,1,1)==\"-\",false,if(has(e2.unit_rh,\"pos\",\"+\"),true,null))==if(has(e2.unit_group_full,\"neg\",\"-ve\")||mid(e2.unit_group_full,1,1)==\"-\",false,if(has(e2.unit_group_full,\"pos\",\"+\"),true,null)),true)&&first(if(in(e2.unit_group,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group,first(if(mid(e2.unit_group,1,2)==\"AB\"&&has(mid(e2.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group,1,1),null)))==if(in(e2.unit_group_full,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group_full,first(if(mid(e2.unit_group_full,1,2)==\"AB\"&&has(mid(e2.unit_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group_full,1,1),null))),true),first(if(has(e2.unit_rh,\"neg\",\"-ve\")||mid(e2.unit_rh,1,1)==\"-\",false,if(has(e2.unit_rh,\"pos\",\"+\"),true,null)),if(has(e2.unit_group_full,\"neg\",\"-ve\")||mid(e2.unit_group_full,1,1)==\"-\",false,if(has(e2.unit_group_full,\"pos\",\"+\"),true,null)),if(has(e2.unit_group,\"neg\",\"-ve\")||mid(e2.unit_group,1,1)==\"-\",false,if(has(e2.unit_group,\"pos\",\"+\"),true,null))),null),false))),false),\"yes\",\"no\")",
+          "key": "rh_again"
+        },
+        {
+          "id": "name_again",
+          "label": "Look at the handwritten name again?",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(first(e2.name==e4.name&&not(e1.name==e2.name)&&not(in(e2.name,\"N/A\",\"NA\",\"-\",\"null\",\"none\",\"unknown\",\"not given\",\"not visible\"))&&first(if(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))>=3&&len(digits(e2.hospital_id))>=3&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))==len(digits(e2.hospital_id)),if(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)==e2.hospital_id,true,if(has(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),e2.hospital_id)||has(e2.hospital_id,if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)),null,false)),null),false)&&first(if(len(digits(e2.hospital_id))>=3&&len(digits(first(e4.hospital_id,e4.band_number)))>=3&&len(digits(e2.hospital_id))==len(digits(first(e4.hospital_id,e4.band_number))),if(e2.hospital_id==first(e4.hospital_id,e4.band_number),true,if(has(e2.hospital_id,first(e4.hospital_id,e4.band_number))||has(first(e4.hospital_id,e4.band_number),e2.hospital_id),null,false)),null),false),false),\"yes\",\"no\")",
+          "key": "name_again"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "s1",
+      "title": "Look again: request form",
+      "after": [
+        "d1",
+        "c0"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "choose",
+        "list": "1"
+      },
+      "fields": [
+        {
+          "key": "name",
+          "kind": "str",
+          "hint": "only the patient's name, without Mr. or Mrs. Read the handwriting one letter at a time; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "hospital_id",
+          "kind": "code",
+          "hint": "only the patient's own hospital number (UHID, CR No., MRD No., IP No., Hospital No., Reg. No. or ID). Copy it one character at a time from left to right and count repeated zeros carefully. Every letter, slash, dash and digit as printed; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "patient_group_full",
+          "kind": "str",
+          "hint": "the patient's whole blood group, copied exactly as printed or written, letters and Rh together, with any + or - sign, such as B Pos, A +ve, O Negative or AB -ve; null if it is empty or unreadable. Look closely at the sign after the letters"
+        }
+      ],
+      "tables": [],
+      "onError": {
+        "mode": "continue",
+        "retries": 3
+      },
+      "when": {
+        "block": "",
+        "mode": "any",
+        "items": [
+          {
+            "block": "c0",
+            "field": "id_again",
+            "op": "equals",
+            "value": "yes"
+          },
+          {
+            "block": "c0",
+            "field": "rh_again",
+            "op": "equals",
+            "value": "yes"
+          },
+          {
+            "block": "c0",
+            "field": "name_again",
+            "op": "equals",
+            "value": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "title": "Look again: cross-match report",
+      "after": [
+        "d1",
+        "c0"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "choose",
+        "list": "2"
+      },
+      "fields": [
+        {
+          "key": "hospital_id",
+          "kind": "code",
+          "hint": "only the patient's own hospital number (UHID, CR No., MRD No., IP No., Hospital No., Reg. No. or ID). Copy it one character at a time from left to right and count repeated zeros carefully. Every letter, slash, dash and digit as printed; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "unit_number",
+          "kind": "code",
+          "hint": "only the number of the blood unit or bag. Copy it one character at a time from left to right and count repeated zeros carefully. Every letter, slash, dash and digit as printed; null if any part of it is unreadable, never a guess"
+        },
+        {
+          "key": "patient_group_full",
+          "kind": "str",
+          "hint": "the patient's whole blood group, copied exactly as printed or written, letters and Rh together, with any + or - sign, such as B Pos, A +ve, O Negative or AB -ve; null if it is empty or unreadable. Look closely at the sign after the letters"
+        },
+        {
+          "key": "unit_group_full",
+          "kind": "str",
+          "hint": "the whole blood group of the unit or bag, copied exactly as printed or written, letters and Rh together, with any + or - sign, such as B Pos, A +ve, O Negative or AB -ve; null if it is empty or unreadable. Look closely at the sign after the letters"
+        }
+      ],
+      "tables": [],
+      "onError": {
+        "mode": "continue",
+        "retries": 3
+      },
+      "when": {
+        "block": "",
+        "mode": "any",
+        "items": [
+          {
+            "block": "c0",
+            "field": "id_again",
+            "op": "equals",
+            "value": "yes"
+          },
+          {
+            "block": "c0",
+            "field": "bag_again",
+            "op": "equals",
+            "value": "yes"
+          },
+          {
+            "block": "c0",
+            "field": "rh_again",
+            "op": "equals",
+            "value": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "title": "Look again: bag label",
+      "after": [
+        "d1",
+        "c0"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "choose",
+        "list": "3"
+      },
+      "fields": [
+        {
+          "key": "unit_number",
+          "kind": "code",
+          "hint": "only the number of the blood unit or bag. Copy it one character at a time from left to right and count repeated zeros carefully. Every letter, slash, dash and digit as printed; null if any part of it is unreadable, never a guess"
+        }
+      ],
+      "tables": [],
+      "onError": {
+        "mode": "continue",
+        "retries": 3
+      },
+      "when": {
+        "block": "",
+        "mode": "any",
+        "items": [
+          {
+            "block": "c0",
+            "field": "bag_again",
+            "op": "equals",
+            "value": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "title": "Look again: wristband",
+      "after": [
+        "d1",
+        "c0"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "choose",
+        "list": "4"
+      },
+      "fields": [
+        {
+          "key": "hospital_id",
+          "kind": "code",
+          "hint": "only the patient's own hospital number (UHID, CR No., MRD No., IP No., Hospital No., Reg. No. or ID). Copy it one character at a time from left to right and count repeated zeros carefully. Every letter, slash, dash and digit as printed; null if any part of it is unreadable, never a guess"
+        }
+      ],
+      "tables": [],
+      "onError": {
+        "mode": "continue",
+        "retries": 3
+      },
+      "when": {
+        "block": "",
+        "mode": "any",
+        "items": [
+          {
+            "block": "c0",
+            "field": "id_again",
+            "op": "equals",
+            "value": "yes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1",
+      "title": "Compare the papers",
+      "after": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "c0",
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "type": "check",
+      "rules": [
+        {
+          "id": "1",
+          "label": "All four papers are here, in order",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(if(has(e1.paper,\"request\"),true,if(has(e1.paper,\"match\",\"label\",\"wrist\"),false,null))&&if(has(e2.paper,\"match\"),true,if(has(e2.paper,\"request\",\"label\",\"wrist\"),false,null))&&if(has(e3.paper,\"label\"),true,if(has(e3.paper,\"request\",\"match\",\"wrist\"),false,null))&&if(has(e4.paper,\"wrist\"),true,if(has(e4.paper,\"request\",\"match\",\"label\"),false,null)),true,if(any(has(e1.paper,\"request\"),has(e2.paper,\"request\"),has(e3.paper,\"request\"),has(e4.paper,\"request\"))&&any(has(e1.paper,\"match\"),has(e2.paper,\"match\"),has(e3.paper,\"match\"),has(e4.paper,\"match\"))&&any(has(e1.paper,\"label\"),has(e2.paper,\"label\"),has(e3.paper,\"label\"),has(e4.paper,\"label\"))&&any(has(e1.paper,\"wrist\"),has(e2.paper,\"wrist\"),has(e3.paper,\"wrist\"),has(e4.paper,\"wrist\")),null,false))",
+          "key": "papers"
+        },
+        {
+          "id": "2a",
+          "label": "Request and report: same hospital ID",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(first(has(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),\"0000\")&&has(e2.hospital_id,\"0000\")&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),1,3)==mid(e2.hospital_id,1,3)&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(e2.hospital_id))<=1&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(e2.hospital_id))>=0-1&&digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id))-digits(e2.hospital_id)==0,false)&&first(if(len(digits(e2.hospital_id))>=3&&len(digits(first(e4.hospital_id,e4.band_number)))>=3&&len(digits(e2.hospital_id))==len(digits(first(e4.hospital_id,e4.band_number))),if(e2.hospital_id==first(e4.hospital_id,e4.band_number),true,if(has(e2.hospital_id,first(e4.hospital_id,e4.band_number))||has(first(e4.hospital_id,e4.band_number),e2.hospital_id),null,false)),null),false),true,if(first(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))>=3&&len(digits(e2.hospital_id))>=3&&not(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(e2.hospital_id))==0)&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(e2.hospital_id))<=2&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(e2.hospital_id))>=0-2&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),1,3)==mid(e2.hospital_id,1,3)&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),len(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id))-2,3)==mid(e2.hospital_id,len(e2.hospital_id)-2,3),false),if(if(len(digits(s1.hospital_id))>=3&&len(digits(s2.hospital_id))>=3&&len(digits(s1.hospital_id))==len(digits(s2.hospital_id)),if(s1.hospital_id==s2.hospital_id,true,if(has(s1.hospital_id,s2.hospital_id)||has(s2.hospital_id,s1.hospital_id),null,false)),null)&&any(s1.hospital_id==if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),s2.hospital_id==e2.hospital_id),true,null),if(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))>=3&&len(digits(e2.hospital_id))>=3&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))==len(digits(e2.hospital_id)),if(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)==e2.hospital_id,true,if(has(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),e2.hospital_id)||has(e2.hospital_id,if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)),null,false)),null)))",
+          "key": "same_id_report"
+        },
+        {
+          "id": "2b",
+          "label": "Request and wristband: same hospital ID",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(if(any(e4.hospital_id==e4.band_number)||howmany(e4.hospital_id==e4.hospital_id,e4.band_number==e4.band_number)<2,true,null),if(first(has(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),\"0000\")&&has(first(e4.hospital_id,e4.band_number),\"0000\")&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),1,3)==mid(first(e4.hospital_id,e4.band_number),1,3)&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(first(e4.hospital_id,e4.band_number)))<=1&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(first(e4.hospital_id,e4.band_number)))>=0-1&&digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id))-digits(first(e4.hospital_id,e4.band_number))==0,false)&&first(if(len(digits(e2.hospital_id))>=3&&len(digits(first(e4.hospital_id,e4.band_number)))>=3&&len(digits(e2.hospital_id))==len(digits(first(e4.hospital_id,e4.band_number))),if(e2.hospital_id==first(e4.hospital_id,e4.band_number),true,if(has(e2.hospital_id,first(e4.hospital_id,e4.band_number))||has(first(e4.hospital_id,e4.band_number),e2.hospital_id),null,false)),null),false),true,if(first(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))>=3&&len(digits(first(e4.hospital_id,e4.band_number)))>=3&&not(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(first(e4.hospital_id,e4.band_number)))==0)&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(first(e4.hospital_id,e4.band_number)))<=2&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))-len(digits(first(e4.hospital_id,e4.band_number)))>=0-2&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),1,3)==mid(first(e4.hospital_id,e4.band_number),1,3)&&mid(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),len(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id))-2,3)==mid(first(e4.hospital_id,e4.band_number),len(first(e4.hospital_id,e4.band_number))-2,3),false),if(if(len(digits(s1.hospital_id))>=3&&len(digits(s4.hospital_id))>=3&&len(digits(s1.hospital_id))==len(digits(s4.hospital_id)),if(s1.hospital_id==s4.hospital_id,true,if(has(s1.hospital_id,s4.hospital_id)||has(s4.hospital_id,s1.hospital_id),null,false)),null)&&any(s1.hospital_id==if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),s4.hospital_id==first(e4.hospital_id,e4.band_number)),true,null),if(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))>=3&&len(digits(first(e4.hospital_id,e4.band_number)))>=3&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))==len(digits(first(e4.hospital_id,e4.band_number))),if(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)==first(e4.hospital_id,e4.band_number),true,if(has(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),first(e4.hospital_id,e4.band_number))||has(first(e4.hospital_id,e4.band_number),if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)),null,false)),null))),null)",
+          "key": "same_id_band"
+        },
+        {
+          "id": "2c",
+          "label": "Request and report: name",
+          "field": "e1.name",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e2.name",
+          "severity": "flag"
+        },
+        {
+          "id": "2d",
+          "label": "Request and wristband: name",
+          "field": "e1.name",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e4.name",
+          "severity": "flag"
+        },
+        {
+          "id": "2f",
+          "label": "The name is the same on the form, report and wristband",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(((e1.name==e2.name&&e1.name==e4.name)||first(e2.name==e4.name&&not(e1.name==e2.name)&&not(in(e2.name,\"N/A\",\"NA\",\"-\",\"null\",\"none\",\"unknown\",\"not given\",\"not visible\"))&&first(if(len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))>=3&&len(digits(e2.hospital_id))>=3&&len(digits(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)))==len(digits(e2.hospital_id)),if(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)==e2.hospital_id,true,if(has(if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id),e2.hospital_id)||has(e2.hospital_id,if(first(e1.other_id==e2.hospital_id,false),e1.other_id,e1.hospital_id)),null,false)),null),false)&&first(if(len(digits(e2.hospital_id))>=3&&len(digits(first(e4.hospital_id,e4.band_number)))>=3&&len(digits(e2.hospital_id))==len(digits(first(e4.hospital_id,e4.band_number))),if(e2.hospital_id==first(e4.hospital_id,e4.band_number),true,if(has(e2.hospital_id,first(e4.hospital_id,e4.band_number))||has(first(e4.hospital_id,e4.band_number),e2.hospital_id),null,false)),null),false)&&s1.name==e2.name,false))&&not(in(e2.name,\"N/A\",\"NA\",\"-\",\"null\",\"none\",\"unknown\",\"not given\",\"not visible\")),true,null)",
+          "key": "same_name"
+        },
+        {
+          "id": "2e",
+          "label": "Request and wristband: age and sex, when both show them",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(first(digits(e1.age)==digits(e4.age),true)&&first(e1.sex==e4.sex,true),true,null)",
+          "key": "same_person"
+        },
+        {
+          "id": "3a",
+          "label": "Same bag number on the report and the bag",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(first(len(digits(e2.unit_number))>=3&&len(digits(e3.unit_number))>=3&&not(len(digits(e2.unit_number))-len(digits(e3.unit_number))==0)&&len(digits(e2.unit_number))-len(digits(e3.unit_number))<=2&&len(digits(e2.unit_number))-len(digits(e3.unit_number))>=0-2&&mid(e2.unit_number,1,3)==mid(e3.unit_number,1,3)&&mid(e2.unit_number,len(e2.unit_number)-2,3)==mid(e3.unit_number,len(e3.unit_number)-2,3),false),if(if(len(digits(s2.unit_number))>=3&&len(digits(s3.unit_number))>=3&&len(digits(s2.unit_number))==len(digits(s3.unit_number)),if(s2.unit_number==s3.unit_number,true,if(has(s2.unit_number,s3.unit_number)||has(s3.unit_number,s2.unit_number),null,false)),null)&&any(s2.unit_number==e2.unit_number,s3.unit_number==e3.unit_number),true,null),if(len(digits(e2.unit_number))>=3&&len(digits(e3.unit_number))>=3&&len(digits(e2.unit_number))==len(digits(e3.unit_number)),if(e2.unit_number==e3.unit_number,true,if(has(e2.unit_number,e3.unit_number)||has(e3.unit_number,e2.unit_number),null,false)),null))",
+          "key": "same_bag"
+        },
+        {
+          "id": "3b",
+          "label": "Report and bag: unit number",
+          "field": "e2.unit_number",
+          "op": "same_as",
+          "value": "",
+          "value2": "",
+          "other": "e3.unit_number",
+          "severity": "flag"
+        },
+        {
+          "id": "4a",
+          "label": "Patient's group is the same on the request and report",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(in(e1.patient_group,\"O\",\"A\",\"B\",\"AB\"),e1.patient_group,first(if(mid(e1.patient_group,1,2)==\"AB\"&&has(mid(e1.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e1.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e1.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e1.patient_group,1,1),null)))==if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))&&first(if(first(if(has(e1.patient_rh,\"neg\",\"-ve\")||mid(e1.patient_rh,1,1)==\"-\",false,if(has(e1.patient_rh,\"pos\",\"+\"),true,null))==if(has(e1.patient_group_full,\"neg\",\"-ve\")||mid(e1.patient_group_full,1,1)==\"-\",false,if(has(e1.patient_group_full,\"pos\",\"+\"),true,null)),true)&&first(if(in(e1.patient_group,\"O\",\"A\",\"B\",\"AB\"),e1.patient_group,first(if(mid(e1.patient_group,1,2)==\"AB\"&&has(mid(e1.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e1.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e1.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e1.patient_group,1,1),null)))==if(in(e1.patient_group_full,\"O\",\"A\",\"B\",\"AB\"),e1.patient_group_full,first(if(mid(e1.patient_group_full,1,2)==\"AB\"&&has(mid(e1.patient_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e1.patient_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(e1.patient_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e1.patient_group_full,1,1),null))),true),first(if(has(e1.patient_rh,\"neg\",\"-ve\")||mid(e1.patient_rh,1,1)==\"-\",false,if(has(e1.patient_rh,\"pos\",\"+\"),true,null)),if(has(e1.patient_group_full,\"neg\",\"-ve\")||mid(e1.patient_group_full,1,1)==\"-\",false,if(has(e1.patient_group_full,\"pos\",\"+\"),true,null)),if(has(e1.patient_group,\"neg\",\"-ve\")||mid(e1.patient_group,1,1)==\"-\",false,if(has(e1.patient_group,\"pos\",\"+\"),true,null))),null),if(if(in(e1.patient_group,\"O\",\"A\",\"B\",\"AB\"),e1.patient_group,first(if(mid(e1.patient_group,1,2)==\"AB\"&&has(mid(e1.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e1.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e1.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e1.patient_group,1,1),null)))==if(in(s1.patient_group_full,\"O\",\"A\",\"B\",\"AB\"),s1.patient_group_full,first(if(mid(s1.patient_group_full,1,2)==\"AB\"&&has(mid(s1.patient_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(s1.patient_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(s1.patient_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(s1.patient_group_full,1,1),null))),if(has(s1.patient_group_full,\"neg\",\"-ve\")||mid(s1.patient_group_full,1,1)==\"-\",false,if(has(s1.patient_group_full,\"pos\",\"+\"),true,null)),null))==first(if(first(if(has(e2.patient_rh,\"neg\",\"-ve\")||mid(e2.patient_rh,1,1)==\"-\",false,if(has(e2.patient_rh,\"pos\",\"+\"),true,null))==if(has(e2.patient_group_full,\"neg\",\"-ve\")||mid(e2.patient_group_full,1,1)==\"-\",false,if(has(e2.patient_group_full,\"pos\",\"+\"),true,null)),true)&&first(if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))==if(in(e2.patient_group_full,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group_full,first(if(mid(e2.patient_group_full,1,2)==\"AB\"&&has(mid(e2.patient_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group_full,1,1),null))),true),first(if(has(e2.patient_rh,\"neg\",\"-ve\")||mid(e2.patient_rh,1,1)==\"-\",false,if(has(e2.patient_rh,\"pos\",\"+\"),true,null)),if(has(e2.patient_group_full,\"neg\",\"-ve\")||mid(e2.patient_group_full,1,1)==\"-\",false,if(has(e2.patient_group_full,\"pos\",\"+\"),true,null)),if(has(e2.patient_group,\"neg\",\"-ve\")||mid(e2.patient_group,1,1)==\"-\",false,if(has(e2.patient_group,\"pos\",\"+\"),true,null))),null),if(if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))==if(in(s2.patient_group_full,\"O\",\"A\",\"B\",\"AB\"),s2.patient_group_full,first(if(mid(s2.patient_group_full,1,2)==\"AB\"&&has(mid(s2.patient_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(s2.patient_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(s2.patient_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(s2.patient_group_full,1,1),null))),if(has(s2.patient_group_full,\"neg\",\"-ve\")||mid(s2.patient_group_full,1,1)==\"-\",false,if(has(s2.patient_group_full,\"pos\",\"+\"),true,null)),null))",
+          "key": "patient_group"
+        },
+        {
+          "id": "4b",
+          "label": "Report and bag: blood group",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(in(e2.unit_group,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group,first(if(mid(e2.unit_group,1,2)==\"AB\"&&has(mid(e2.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group,1,1),null)))==if(in(e3.unit_group,\"O\",\"A\",\"B\",\"AB\"),e3.unit_group,first(if(mid(e3.unit_group,1,2)==\"AB\"&&has(mid(e3.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e3.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e3.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e3.unit_group,1,1),null)))",
+          "key": "bag_letters"
+        },
+        {
+          "id": "4c",
+          "label": "Report and bag: Rh",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "first(if(first(if(has(e2.unit_rh,\"neg\",\"-ve\")||mid(e2.unit_rh,1,1)==\"-\",false,if(has(e2.unit_rh,\"pos\",\"+\"),true,null))==if(has(e2.unit_group_full,\"neg\",\"-ve\")||mid(e2.unit_group_full,1,1)==\"-\",false,if(has(e2.unit_group_full,\"pos\",\"+\"),true,null)),true)&&first(if(in(e2.unit_group,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group,first(if(mid(e2.unit_group,1,2)==\"AB\"&&has(mid(e2.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group,1,1),null)))==if(in(e2.unit_group_full,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group_full,first(if(mid(e2.unit_group_full,1,2)==\"AB\"&&has(mid(e2.unit_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group_full,1,1),null))),true),first(if(has(e2.unit_rh,\"neg\",\"-ve\")||mid(e2.unit_rh,1,1)==\"-\",false,if(has(e2.unit_rh,\"pos\",\"+\"),true,null)),if(has(e2.unit_group_full,\"neg\",\"-ve\")||mid(e2.unit_group_full,1,1)==\"-\",false,if(has(e2.unit_group_full,\"pos\",\"+\"),true,null)),if(has(e2.unit_group,\"neg\",\"-ve\")||mid(e2.unit_group,1,1)==\"-\",false,if(has(e2.unit_group,\"pos\",\"+\"),true,null))),null),if(if(in(e2.unit_group,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group,first(if(mid(e2.unit_group,1,2)==\"AB\"&&has(mid(e2.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group,1,1),null)))==if(in(s2.unit_group_full,\"O\",\"A\",\"B\",\"AB\"),s2.unit_group_full,first(if(mid(s2.unit_group_full,1,2)==\"AB\"&&has(mid(s2.unit_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(s2.unit_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(s2.unit_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(s2.unit_group_full,1,1),null))),if(has(s2.unit_group_full,\"neg\",\"-ve\")||mid(s2.unit_group_full,1,1)==\"-\",false,if(has(s2.unit_group_full,\"pos\",\"+\"),true,null)),null))==if(has(first(e3.unit_rh,e3.unit_group),\"neg\",\"-ve\")||mid(first(e3.unit_rh,e3.unit_group),1,1)==\"-\",false,if(has(first(e3.unit_rh,e3.unit_group),\"pos\",\"+\"),true,null))",
+          "key": "bag_rh"
+        },
+        {
+          "id": "5a",
+          "label": "Group shown by the label colour",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(first(e5.black_and_white,false)&&has(e5.label_colour,\"grey\",\"gray\",\"black\"),\"No colour in this copy, letters used\",if(has(e5.label_colour,\"blue\"),\"O\",if(has(e5.label_colour,\"yellow\"),\"A\",if(has(e5.label_colour,\"pink\"),\"B\",if(has(e5.label_colour,\"white\"),\"AB\",null)))))"
+        },
+        {
+          "id": "5b",
+          "label": "Label colour fits the group on the bag and the report",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(first(e5.black_and_white,false)&&has(e5.label_colour,\"grey\",\"gray\",\"black\"),if(in(e3.unit_group,\"O\",\"A\",\"B\",\"AB\"),e3.unit_group,first(if(mid(e3.unit_group,1,2)==\"AB\"&&has(mid(e3.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e3.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e3.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e3.unit_group,1,1),null)))==if(in(e2.unit_group,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group,first(if(mid(e2.unit_group,1,2)==\"AB\"&&has(mid(e2.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group,1,1),null))),if(if(has(e5.label_colour,\"blue\"),\"O\",if(has(e5.label_colour,\"yellow\"),\"A\",if(has(e5.label_colour,\"pink\"),\"B\",if(has(e5.label_colour,\"white\"),\"AB\",null))))==if(in(e3.unit_group,\"O\",\"A\",\"B\",\"AB\"),e3.unit_group,first(if(mid(e3.unit_group,1,2)==\"AB\"&&has(mid(e3.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e3.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e3.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e3.unit_group,1,1),null)))&&if(has(e5.label_colour,\"blue\"),\"O\",if(has(e5.label_colour,\"yellow\"),\"A\",if(has(e5.label_colour,\"pink\"),\"B\",if(has(e5.label_colour,\"white\"),\"AB\",null))))==if(in(e2.unit_group,\"O\",\"A\",\"B\",\"AB\"),e2.unit_group,first(if(mid(e2.unit_group,1,2)==\"AB\"&&has(mid(e2.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.unit_group,1,1),null))),true,if(first(e5.black_and_white,false)&&has(e5.label_colour,\"white\")&&not(first(e1.colour_ink,false)),null,false)))",
+          "key": "colour"
+        },
+        {
+          "id": "5c",
+          "label": "Blood group letters are not smudged",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(e5.group_smudged==e5.group_smudged,if(e5.group_smudged,null,true),null)",
+          "key": "clean_letters"
+        },
+        {
+          "id": "6",
+          "label": "This group is allowed for the patient",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "(if(in(e3.unit_group,\"O\",\"A\",\"B\",\"AB\"),e3.unit_group,first(if(mid(e3.unit_group,1,2)==\"AB\"&&has(mid(e3.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e3.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e3.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e3.unit_group,1,1),null)))==\"O\"||if(in(e3.unit_group,\"O\",\"A\",\"B\",\"AB\"),e3.unit_group,first(if(mid(e3.unit_group,1,2)==\"AB\"&&has(mid(e3.unit_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e3.unit_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e3.unit_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e3.unit_group,1,1),null)))==if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))||if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))==\"AB\")&&(not(if(has(first(e3.unit_rh,e3.unit_group),\"neg\",\"-ve\")||mid(first(e3.unit_rh,e3.unit_group),1,1)==\"-\",false,if(has(first(e3.unit_rh,e3.unit_group),\"pos\",\"+\"),true,null)))||first(if(first(if(has(e2.patient_rh,\"neg\",\"-ve\")||mid(e2.patient_rh,1,1)==\"-\",false,if(has(e2.patient_rh,\"pos\",\"+\"),true,null))==if(has(e2.patient_group_full,\"neg\",\"-ve\")||mid(e2.patient_group_full,1,1)==\"-\",false,if(has(e2.patient_group_full,\"pos\",\"+\"),true,null)),true)&&first(if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))==if(in(e2.patient_group_full,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group_full,first(if(mid(e2.patient_group_full,1,2)==\"AB\"&&has(mid(e2.patient_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group_full,1,1),null))),true),first(if(has(e2.patient_rh,\"neg\",\"-ve\")||mid(e2.patient_rh,1,1)==\"-\",false,if(has(e2.patient_rh,\"pos\",\"+\"),true,null)),if(has(e2.patient_group_full,\"neg\",\"-ve\")||mid(e2.patient_group_full,1,1)==\"-\",false,if(has(e2.patient_group_full,\"pos\",\"+\"),true,null)),if(has(e2.patient_group,\"neg\",\"-ve\")||mid(e2.patient_group,1,1)==\"-\",false,if(has(e2.patient_group,\"pos\",\"+\"),true,null))),null),if(if(in(e2.patient_group,\"O\",\"A\",\"B\",\"AB\"),e2.patient_group,first(if(mid(e2.patient_group,1,2)==\"AB\"&&has(mid(e2.patient_group,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(e2.patient_group,1,1),\"O\",\"A\",\"B\")&&has(mid(e2.patient_group,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(e2.patient_group,1,1),null)))==if(in(s2.patient_group_full,\"O\",\"A\",\"B\",\"AB\"),s2.patient_group_full,first(if(mid(s2.patient_group_full,1,2)==\"AB\"&&has(mid(s2.patient_group_full,3,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),\"AB\",null),if(in(mid(s2.patient_group_full,1,1),\"O\",\"A\",\"B\")&&has(mid(s2.patient_group_full,2,3),\"pos\",\"neg\",\"+\",\"-\",\"rh\",\"(\"),mid(s2.patient_group_full,1,1),null))),if(has(s2.patient_group_full,\"neg\",\"-ve\")||mid(s2.patient_group_full,1,1)==\"-\",false,if(has(s2.patient_group_full,\"pos\",\"+\"),true,null)),null)))",
+          "key": "allowed"
+        },
+        {
+          "id": "7",
+          "label": "Cross-match is compatible",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(has(e2.result,\"incompat\",\"not compat\")||in(e2.result,\"no\",\"compatible no\",\"compatible: no\",\"compatible - no\"),false,if(in(e2.result,\"compatible\",\"compatible.\",\"yes\",\"compatible yes\",\"compatible: yes\",\"compatible - yes\",\"compatible (ahg)\",\"compatible (gel card)\",\"compatible by ahg\"),true,null))",
+          "key": "cross_match"
+        },
+        {
+          "id": "8",
+          "label": "Bag is in date on the day needed",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(days(e1.date_needed,e3.expires)>60||days(e1.date_needed,e3.expires)<0-3650,null,days(e1.date_needed,e3.expires)>=0)",
+          "key": "in_date"
+        },
+        {
+          "id": "9",
+          "label": "All five infection tests are printed and clear",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(has(e3.hiv,\"/ reactive\",\"/ positive\",\"/ seen\",\"/ detected\")||in(mid(e3.hiv,1,5),\"react\",\"posit\",\"seen\",\"detec\")||in(e3.hiv,\"R\",\"RR\",\"Pos\",\"+ve\",\"Found\",\"MP seen\"),false,if(in(e3.hiv,\"Non-reactive\",\"Non reactive\",\"Nonreactive\",\"Negative\",\"Not seen\",\"Not detected\",\"Nil\",\"Absent\",\"Non-reactive / Not seen\",\"Non-reactive / Non-reactive\",\"Negative / Negative\",\"Negative / Not seen\",\"Not reactive\",\"NR\",\"N.R.\",\"Neg\",\"-ve\",\"Not found\",\"No MP seen\",\"MP not seen\",\"Non-reactive.\",\"Neg.\",\"Negative.\",\"MP Negative\",\"No parasite seen\",\"Not seen (thin smear)\"),true,null))&&if(has(e3.hbsag,\"/ reactive\",\"/ positive\",\"/ seen\",\"/ detected\")||in(mid(e3.hbsag,1,5),\"react\",\"posit\",\"seen\",\"detec\")||in(e3.hbsag,\"R\",\"RR\",\"Pos\",\"+ve\",\"Found\",\"MP seen\"),false,if(in(e3.hbsag,\"Non-reactive\",\"Non reactive\",\"Nonreactive\",\"Negative\",\"Not seen\",\"Not detected\",\"Nil\",\"Absent\",\"Non-reactive / Not seen\",\"Non-reactive / Non-reactive\",\"Negative / Negative\",\"Negative / Not seen\",\"Not reactive\",\"NR\",\"N.R.\",\"Neg\",\"-ve\",\"Not found\",\"No MP seen\",\"MP not seen\",\"Non-reactive.\",\"Neg.\",\"Negative.\",\"MP Negative\",\"No parasite seen\",\"Not seen (thin smear)\"),true,null))&&if(has(e3.hcv,\"/ reactive\",\"/ positive\",\"/ seen\",\"/ detected\")||in(mid(e3.hcv,1,5),\"react\",\"posit\",\"seen\",\"detec\")||in(e3.hcv,\"R\",\"RR\",\"Pos\",\"+ve\",\"Found\",\"MP seen\"),false,if(in(e3.hcv,\"Non-reactive\",\"Non reactive\",\"Nonreactive\",\"Negative\",\"Not seen\",\"Not detected\",\"Nil\",\"Absent\",\"Non-reactive / Not seen\",\"Non-reactive / Non-reactive\",\"Negative / Negative\",\"Negative / Not seen\",\"Not reactive\",\"NR\",\"N.R.\",\"Neg\",\"-ve\",\"Not found\",\"No MP seen\",\"MP not seen\",\"Non-reactive.\",\"Neg.\",\"Negative.\",\"MP Negative\",\"No parasite seen\",\"Not seen (thin smear)\"),true,null))&&if(has(e3.syphilis,\"/ reactive\",\"/ positive\",\"/ seen\",\"/ detected\")||in(mid(e3.syphilis,1,5),\"react\",\"posit\",\"seen\",\"detec\")||in(e3.syphilis,\"R\",\"RR\",\"Pos\",\"+ve\",\"Found\",\"MP seen\"),false,if(in(e3.syphilis,\"Non-reactive\",\"Non reactive\",\"Nonreactive\",\"Negative\",\"Not seen\",\"Not detected\",\"Nil\",\"Absent\",\"Non-reactive / Not seen\",\"Non-reactive / Non-reactive\",\"Negative / Negative\",\"Negative / Not seen\",\"Not reactive\",\"NR\",\"N.R.\",\"Neg\",\"-ve\",\"Not found\",\"No MP seen\",\"MP not seen\",\"Non-reactive.\",\"Neg.\",\"Negative.\",\"MP Negative\",\"No parasite seen\",\"Not seen (thin smear)\"),true,null))&&if(has(e3.malaria,\"/ reactive\",\"/ positive\",\"/ seen\",\"/ detected\")||in(mid(e3.malaria,1,5),\"react\",\"posit\",\"seen\",\"detec\")||in(e3.malaria,\"R\",\"RR\",\"Pos\",\"+ve\",\"Found\",\"MP seen\"),false,if(in(e3.malaria,\"Non-reactive\",\"Non reactive\",\"Nonreactive\",\"Negative\",\"Not seen\",\"Not detected\",\"Nil\",\"Absent\",\"Non-reactive / Not seen\",\"Non-reactive / Non-reactive\",\"Negative / Negative\",\"Negative / Not seen\",\"Not reactive\",\"NR\",\"N.R.\",\"Neg\",\"-ve\",\"Not found\",\"No MP seen\",\"MP not seen\",\"Non-reactive.\",\"Neg.\",\"Negative.\",\"MP Negative\",\"No parasite seen\",\"Not seen (thin smear)\"),true,null))",
+          "key": "infection_tests"
+        },
+        {
+          "id": "10",
+          "label": "Red cells on every paper",
+          "field": "",
+          "op": "equals",
+          "value": "true",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(has(e1.component,\"whole\",\"plasma\",\"ffp\",\"platelet\",\"sdp\",\"rdp\",\"cryo\"),false,if(has(e1.component,\"red\",\"prbc\",\"rbc\",\"pcv\",\"packed\"),true,null))&&if(has(e2.component,\"whole\",\"plasma\",\"ffp\",\"platelet\",\"sdp\",\"rdp\",\"cryo\"),false,if(has(e2.component,\"red\",\"prbc\",\"rbc\",\"pcv\",\"packed\"),true,null))&&if(has(e3.product,\"whole\",\"plasma\",\"ffp\",\"platelet\",\"sdp\",\"rdp\",\"cryo\"),false,if(has(e3.product,\"red\",\"prbc\",\"rbc\",\"pcv\",\"packed\"),true,null))",
+          "key": "product"
+        },
+        {
+          "id": "stops",
+          "label": "Problems found",
+          "field": "",
+          "op": "at_most",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "howmany(not(c1.papers),not(c1.same_id_report),not(c1.same_id_band),not(c1.same_name),not(c1.same_person),not(c1.same_bag),not(c1.patient_group),not(c1.bag_letters),not(c1.bag_rh),not(c1.colour),not(c1.clean_letters),not(c1.allowed),not(c1.cross_match),not(c1.in_date),not(c1.infection_tests),not(c1.product))",
+          "key": "stops"
+        },
+        {
+          "id": "unsure",
+          "label": "Things a person must read",
+          "field": "",
+          "op": "at_most",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "16-howmany(c1.papers,c1.same_id_report,c1.same_id_band,c1.same_name,c1.same_person,c1.same_bag,c1.patient_group,c1.bag_letters,c1.bag_rh,c1.colour,c1.clean_letters,c1.allowed,c1.cross_match,c1.in_date,c1.infection_tests,c1.product)-c1.stops",
+          "key": "unsure"
+        },
+        {
+          "id": "verdict",
+          "label": "Last Check says",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(c1.stops>0,\"STOP\",if(c1.unsure>0,\"CANNOT READ\",\"PAPERS MATCH\"))",
+          "key": "verdict"
+        },
+        {
+          "id": "next",
+          "label": "What to do next",
+          "field": "",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "fail",
+          "calc": "if(c1.unsure>=6,\"Most of this could not be read. Take clear photos and put them in this order: request form, cross-match report, bag label, wristband.\",if(howmany(not(c1.papers))>0,\"A paper is missing. Find the request form, cross-match report, bag label and wristband.\",if(howmany(not(c1.same_id_band))>0,\"The wristband is for another patient number. Check who the patient is.\",if(howmany(not(c1.same_id_report))>0,\"The report is for another patient number. Call the blood bank.\",if(howmany(not(c1.same_bag))>0,\"This is not the bag on the report. Send it back to the blood bank.\",if(howmany(not(c1.patient_group))>0,\"The patient's group differs between papers. Test it again.\",if(howmany(not(c1.bag_letters))>0,\"The bag's group differs from the report. Call the blood bank.\",if(howmany(not(c1.bag_rh))>0,\"The bag's Rh differs from the report. Call the blood bank.\",if(howmany(not(c1.colour))>0,\"The label colour is for another blood group. Call the blood bank.\",if(howmany(not(c1.allowed))>0,\"The patient cannot receive this group. Call the blood bank.\",if(howmany(not(c1.cross_match))>0,\"The cross-match is not compatible. Do not use this bag.\",if(howmany(not(c1.in_date))>0,\"The bag is out of date. Send it back.\",if(howmany(not(c1.infection_tests))>0,\"An infection test is not clear. Send the bag back.\",if(howmany(not(c1.product))>0,\"This is not a red cell bag, or not a red cell request. Call the blood bank.\",if(howmany(c1.papers,not(c1.papers))<1,\"Put the pages in this order: request form, cross-match report, bag label, wristband.\",if(howmany(c1.same_id_band,not(c1.same_id_band))<1,\"Read the patient number on the wristband and the form.\",if(howmany(c1.same_id_report,not(c1.same_id_report))<1,\"Read the patient number on the form and the report.\",if(howmany(c1.same_name,not(c1.same_name))<1,\"Compare the patient's name on the form, report and wristband.\",if(howmany(c1.same_person,not(c1.same_person))<1,\"Compare the age and sex on the form and the wristband.\",if(howmany(c1.same_bag,not(c1.same_bag))<1,\"Read the bag number on the label and the report.\",if(howmany(c1.patient_group,not(c1.patient_group))<1,\"Read the patient's blood group on the form and the report.\",if(howmany(c1.bag_letters,not(c1.bag_letters))<1,\"Read the bag's blood group on the label and the report.\",if(howmany(c1.bag_rh,not(c1.bag_rh))<1,\"Read the Rh (+ or -) on the label and the report.\",if(howmany(c1.colour,not(c1.colour))<1,\"Look at the real bag: the label colour could not be used.\",if(howmany(c1.clean_letters,not(c1.clean_letters))<1,\"Something covers the blood group on the label. Look at the real bag.\",if(howmany(c1.allowed,not(c1.allowed))<1,\"Read the blood groups again.\",if(howmany(c1.cross_match,not(c1.cross_match))<1,\"Read the cross-match result on the report.\",if(howmany(c1.in_date,not(c1.in_date))<1,\"Read the expiry date and the date needed.\",if(howmany(c1.infection_tests,not(c1.infection_tests))<1,\"Read the five infection tests on the label.\",if(howmany(c1.product,not(c1.product))<1,\"Read the product name on each paper.\",\"Papers agree. Do the usual bedside check.\"))))))))))))))))))))))))))))))",
+          "key": "next"
+        }
+      ],
+      "when": null
+    },
+    {
+      "id": "r1",
+      "title": "Nurse and doctor decide",
+      "after": [
+        "c1"
+      ],
+      "type": "review",
+      "when": null,
+      "editable": true,
+      "ports": false,
+      "instruction": "This compares papers only. It does not show that the blood is safe. Look at every failed or unclear line beside the paper, do the usual bedside check, then approve or reject."
+    }
+  ]
+}

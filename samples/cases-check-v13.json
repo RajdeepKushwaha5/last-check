@@ -1,0 +1,502 @@
+[
+  {
+    "id": "case-416",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 25,
+    "photo": "phone",
+    "patient": {
+      "name": "Usha Fernandes",
+      "id": "CA/006654",
+      "age_sex": "32 / M",
+      "ward": "Surgical Ward 1",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "02-01-2027",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "26C035461",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "02-01-2027"
+    },
+    "bag": {
+      "unit_number": "26C035461",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "26-11-2026",
+      "expires": "07-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-417",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 27,
+    "photo": "phone",
+    "patient": {
+      "name": "Yamini Qureshi",
+      "id": "MR00007562",
+      "age_sex": "55 / F",
+      "ward": "ICU",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Kidney disease"
+    },
+    "report": {
+      "unit_number": "ETH-26-066375",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "ETH-26-066375",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "07-12-2026",
+      "expires": "18-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-418",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 28,
+    "photo": "phone",
+    "patient": {
+      "name": "Lalita Khatun",
+      "id": "IPD-009794",
+      "age_sex": "68 / M",
+      "ward": "Orthopaedic Ward",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "M049176",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "M049176",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "03-12-2026",
+      "expires": "14-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-419",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 24,
+    "patient": {
+      "name": "Babita Khatun",
+      "id": "WCH-26-04096",
+      "age_sex": "75 / M",
+      "ward": "Surgical Ward 2",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "29-12-2026",
+      "component": "Packed RBC",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "WB019003",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "29-12-2026"
+    },
+    "bag": {
+      "unit_number": "WB019003",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "24-12-2026",
+      "expires": "04-02-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-420",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 29,
+    "photo": "dim",
+    "patient": {
+      "name": "Hema Solanki",
+      "id": "AD0005739",
+      "age_sex": "56 / F",
+      "ward": "ICU",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "04-01-2027",
+      "component": "Red Cell Concentrate",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "S-0094771",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "04-01-2027"
+    },
+    "bag": {
+      "unit_number": "S-0094771",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "22-12-2026",
+      "expires": "02-02-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-421",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "PAPERS MATCH",
+      "reason": "Every paper agrees."
+    },
+    "intended_differences": [],
+    "layout": 30,
+    "patient": {
+      "name": "Usha Varma",
+      "id": "EC01.0004880",
+      "age_sex": "72 / F",
+      "ward": "Surgical Ward 2",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "30-12-2026",
+      "component": "Packed Red Blood Cells",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "C1026 26 097436",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "30-12-2026"
+    },
+    "bag": {
+      "unit_number": "C1026 26 097436",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "28-12-2026",
+      "expires": "08-02-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-422",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no Malaria result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 25,
+    "patient": {
+      "name": "Kamala Khatun",
+      "id": "CA/007416",
+      "age_sex": "41 / F",
+      "ward": "Medical Ward 2",
+      "group": "B",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Packed Red Blood Cells (PRBC)",
+      "units": "1",
+      "reason": "Low haemoglobin"
+    },
+    "report": {
+      "unit_number": "26C053159",
+      "unit_group": "B",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "26C053159",
+      "group": "B",
+      "rh": "Positive",
+      "collected": "28-11-2026",
+      "expires": "09-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "Malaria"
+      ]
+    }
+  },
+  {
+    "id": "case-423",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no Malaria result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 27,
+    "photo": "phone",
+    "patient": {
+      "name": "Salma Sinha",
+      "id": "MR00002259",
+      "age_sex": "46 / M",
+      "ward": "Medical Ward 2",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "29-12-2026",
+      "component": "PRBC",
+      "units": "1",
+      "reason": "Thalassaemia"
+    },
+    "report": {
+      "unit_number": "ETH-26-089086",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "29-12-2026"
+    },
+    "bag": {
+      "unit_number": "ETH-26-089086",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "22-11-2026",
+      "expires": "03-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "Malaria"
+      ]
+    }
+  },
+  {
+    "id": "case-424",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no Malaria result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 28,
+    "photo": "dim",
+    "patient": {
+      "name": "Suresh Thakur",
+      "id": "IPD-006443",
+      "age_sex": "32 / M",
+      "ward": "Medical Ward 1",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "31-12-2026",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "M074947",
+      "unit_group": "AB",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "31-12-2026"
+    },
+    "bag": {
+      "unit_number": "M074947",
+      "group": "AB",
+      "rh": "Positive",
+      "collected": "29-12-2026",
+      "expires": "09-02-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "Malaria"
+      ]
+    }
+  },
+  {
+    "id": "case-425",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "CANNOT READ",
+      "reason": "The label has no HIV result, so a person must check."
+    },
+    "intended_differences": [
+      "test_missing"
+    ],
+    "layout": 28,
+    "patient": {
+      "name": "Suresh Dutta",
+      "id": "IPD-007895",
+      "age_sex": "24 / F",
+      "ward": "Orthopaedic Ward",
+      "group": "A",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "28-12-2026",
+      "component": "Packed Cells",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "M032209",
+      "unit_group": "A",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "28-12-2026"
+    },
+    "bag": {
+      "unit_number": "M032209",
+      "group": "A",
+      "rh": "Positive",
+      "collected": "26-11-2026",
+      "expires": "07-01-2027",
+      "smudged_group": false,
+      "missing_tests": [
+        "HIV"
+      ]
+    }
+  },
+  {
+    "id": "case-426",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form asks for Whole Blood, not red cells."
+    },
+    "intended_differences": [
+      "product"
+    ],
+    "layout": 25,
+    "photo": "phone",
+    "patient": {
+      "name": "Gopal Mishra",
+      "id": "CA/004927",
+      "age_sex": "64 / F",
+      "ward": "Surgical Ward 1",
+      "group": "O",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "01-01-2027",
+      "component": "Whole Blood",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "26C084769",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "01-01-2027"
+    },
+    "bag": {
+      "unit_number": "26C084769",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "29-11-2026",
+      "expires": "10-01-2027",
+      "smudged_group": false
+    }
+  },
+  {
+    "id": "case-427",
+    "about": "Check of version 13.",
+    "expected": {
+      "verdict": "STOP",
+      "reason": "The form asks for FFP, not red cells."
+    },
+    "intended_differences": [
+      "product"
+    ],
+    "layout": 27,
+    "photo": "phone",
+    "patient": {
+      "name": "Ritu Bora",
+      "id": "MR00008685",
+      "age_sex": "24 / M",
+      "ward": "ICU",
+      "group": "AB",
+      "rh": "Positive"
+    },
+    "request": {
+      "date": "28-12-2026",
+      "component": "FFP",
+      "units": "1",
+      "reason": "Blood loss in surgery"
+    },
+    "report": {
+      "unit_number": "ETH-26-073318",
+      "unit_group": "O",
+      "unit_rh": "Positive",
+      "result": "COMPATIBLE",
+      "tested_on": "28-12-2026"
+    },
+    "bag": {
+      "unit_number": "ETH-26-073318",
+      "group": "O",
+      "rh": "Positive",
+      "collected": "21-11-2026",
+      "expires": "02-01-2027",
+      "smudged_group": false
+    }
+  }
+]

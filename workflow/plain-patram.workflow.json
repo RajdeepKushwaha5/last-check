@@ -1,0 +1,55 @@
+{
+  "id": "plainpatram",
+  "name": "Plain Patram",
+  "version": 2,
+  "real": [],
+  "blocks": [
+    {
+      "id": "d1",
+      "title": "Transfusion papers",
+      "after": [],
+      "type": "document",
+      "expected": "one file: request form, cross-match report, bag label, wristband, in that order",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": null,
+      "batch": true,
+      "onError": {
+        "mode": "stop",
+        "retries": 3
+      }
+    },
+    {
+      "id": "e1",
+      "title": "Ask Patram once",
+      "after": [
+        "d1"
+      ],
+      "type": "extract",
+      "doc": "d1",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "answer",
+          "kind": "str",
+          "hint": "this page shows four papers for one blood transfusion: the blood request form, the cross-match report, the blood bag label and the patient's wristband. Check whether the papers agree and whether the transfusion can go ahead. Reply with one of these: PAPERS MATCH, STOP or CANNOT READ"
+        },
+        {
+          "key": "reason",
+          "kind": "str",
+          "hint": "the reason in one or two sentences"
+        }
+      ],
+      "tables": [],
+      "onError": {
+        "mode": "continue",
+        "retries": 3
+      },
+      "when": null
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "run": 1,
+    "file": "case-08-one-page.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "e1": {
+        "answer": "PAPERS MATCH",
+        "reason": "The blood request form, cross-match report, blood bag label, and patient wristband all agree on the patient (Rakesh Sharma, EDH-260974, B Positive), the component (Packed Red Blood Cells), the unit (EDH-26-048446), and the date (26-12-2026), so the transfusion can go ahead."
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-08-one-page.png",
+      "startedAt": 1798286780770,
+      "endedAt": 1798286788075,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798286780770,
+          "end": 1798286785729,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Ask Patram once",
+          "type": "extract",
+          "start": 1798286785729,
+          "end": 1798286788075,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; this page shows four papers for one blood transfusion: the blood request form, the cross-match report, the blood bag label and the patient's wristband. Check whether the papers agree and whether the transfusion can go ahead. Reply with one of these: PAPERS MATCH, STOP or CANNOT READ), reason (text; the reason in one or two sentences). Use null for anything that is not on the page.",
+          "answer": "{\"answer\": \"PAPERS MATCH\", \"reason\": \"The blood request form, cross-match report, blood bag label, and patient wristband all agree on the patient (Rakesh Sharma, EDH-260974, B Positive), the component (Packed Red Blood Cells), the unit (EDH-26-048446), and the date (26-12-2026), so the transfusion can go ahead.\"}",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "case-09-one-page.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "e1": {
+        "answer": "PAPERS MATCH",
+        "reason": "All four documents agree on the patient (Thomas Kurian, EDH-260981, O Positive), the component (Packed Red Blood Cells), the unit number (EDH-26-048458), the collection date (26-12-2026), and the cross-match method (Gel card, AHB), and the green 'COMPATIBLE' stamp confirms the transfusion can go ahead."
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-09-one-page.png",
+      "startedAt": 1798286780772,
+      "endedAt": 1798286788570,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798286780772,
+          "end": 1798286786428,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Ask Patram once",
+          "type": "extract",
+          "start": 1798286786428,
+          "end": 1798286788570,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; this page shows four papers for one blood transfusion: the blood request form, the cross-match report, the blood bag label and the patient's wristband. Check whether the papers agree and whether the transfusion can go ahead. Reply with one of these: PAPERS MATCH, STOP or CANNOT READ), reason (text; the reason in one or two sentences). Use null for anything that is not on the page.",
+          "answer": "{\"answer\": \"PAPERS MATCH\", \"reason\": \"All four documents agree on the patient (Thomas Kurian, EDH-260981, O Positive), the component (Packed Red Blood Cells), the unit number (EDH-26-048458), the collection date (26-12-2026), and the cross-match method (Gel card, AHB), and the green 'COMPATIBLE' stamp confirms the transfusion can go ahead.\"}",
+          "retries": 0
+        }
+      ]
+    }
+  }
+]

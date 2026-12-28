@@ -1,0 +1,314 @@
+[
+  {
+    "run": 1,
+    "file": "case-270-one-page.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "e1": {
+        "answer": "PAPERS MATCH",
+        "reason": "All four documents agree: the request form, cross-match report, blood bag label, and wristband all list the same patient (Savita Hegde, WCH-26-04175, Medical Ward 1, Rh D Positive, AB0 B), the same donor unit (WB051473, Rh D Positive), and the same collection/expiry dates (10-Dec-2026 / 21-Jan-2027). The cross-match is 'Compatible' and the bag is Rh D Positive, so the transfusion can go ahead."
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-270-one-page.png",
+      "startedAt": 1798400781525,
+      "endedAt": 1798400789212,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798400781525,
+          "end": 1798400786405,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Ask Patram once",
+          "type": "extract",
+          "start": 1798400786405,
+          "end": 1798400789212,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; this page shows four papers for one blood transfusion: the blood request form, the cross-match report, the blood bag label and the patient's wristband. Check whether the papers agree and whether the transfusion can go ahead. Reply with one of these: PAPERS MATCH, STOP or CANNOT READ), reason (text; the reason in one or two sentences). Use null for anything that is not on the page.",
+          "answer": "{\"answer\": \"PAPERS MATCH\", \"reason\": \"All four documents agree: the request form, cross-match report, blood bag label, and wristband all list the same patient (Savita Hegde, WCH-26-04175, Medical Ward 1, Rh D Positive, AB0 B), the same donor unit (WB051473, Rh D Positive), and the same collection/expiry dates (10-Dec-2026 / 21-Jan-2027). The cross-match is 'Compatible' and the bag is Rh D Positive, so the transfusion can go ahead.\"}",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "case-271-one-page.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "e1": {
+        "answer": "PAPERS MATCH",
+        "reason": "The blood request form, cross-match report, and blood bag label all agree on the patient (Lokesh Fernandes, Rh D Positive), donor unit (WB061466), and component (Packed RBC), and the cross-match result is 'Compatible', so the transfusion can go ahead."
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-271-one-page.png",
+      "startedAt": 1798400781526,
+      "endedAt": 1798400787864,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798400781526,
+          "end": 1798400785737,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Ask Patram once",
+          "type": "extract",
+          "start": 1798400785737,
+          "end": 1798400787864,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; this page shows four papers for one blood transfusion: the blood request form, the cross-match report, the blood bag label and the patient's wristband. Check whether the papers agree and whether the transfusion can go ahead. Reply with one of these: PAPERS MATCH, STOP or CANNOT READ), reason (text; the reason in one or two sentences). Use null for anything that is not on the page.",
+          "answer": "{\"answer\": \"PAPERS MATCH\", \"reason\": \"The blood request form, cross-match report, and blood bag label all agree on the patient (Lokesh Fernandes, Rh D Positive), donor unit (WB061466), and component (Packed RBC), and the cross-match result is 'Compatible', so the transfusion can go ahead.\"}",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 3,
+    "file": "case-272-one-page.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "e1": {
+        "answer": "PAPERS MATCH",
+        "reason": "All four documents agree on the patient (MADHURI MAHAJAN, CA/002607, 23/F, Surgical Ward 1, Rh Positive), the unit (26C029226), the collection date (19/11/2026), and the Rh cross-match (Compatible: No). The transfusion can therefore proceed."
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-272-one-page.png",
+      "startedAt": 1798400787864,
+      "endedAt": 1798400792480,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798400787864,
+          "end": 1798400790140,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Ask Patram once",
+          "type": "extract",
+          "start": 1798400790140,
+          "end": 1798400792480,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; this page shows four papers for one blood transfusion: the blood request form, the cross-match report, the blood bag label and the patient's wristband. Check whether the papers agree and whether the transfusion can go ahead. Reply with one of these: PAPERS MATCH, STOP or CANNOT READ), reason (text; the reason in one or two sentences). Use null for anything that is not on the page.",
+          "answer": "{\"answer\": \"PAPERS MATCH\", \"reason\": \"All four documents agree on the patient (MADHURI MAHAJAN, CA/002607, 23/F, Surgical Ward 1, Rh Positive), the unit (26C029226), the collection date (19/11/2026), and the Rh cross-match (Compatible: No). The transfusion can therefore proceed.\"}",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 4,
+    "file": "case-273-one-page.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "e1": {
+        "answer": "PAPERS MATCH",
+        "reason": "All four documents agree: the request form, the compatibility report, the blood bag label, and the wristband all list the same patient (Lalita Chatterjee, UHID EC01.0003166, Orthopaedic Ward, Rh(D) Positive, packed red blood cells, unit C1026 26 014833, expiry 05-Jan-2027), so the transfusion can proceed."
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-273-one-page.png",
+      "startedAt": 1798400789212,
+      "endedAt": 1798400793589,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798400789212,
+          "end": 1798400791257,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Ask Patram once",
+          "type": "extract",
+          "start": 1798400791257,
+          "end": 1798400793589,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; this page shows four papers for one blood transfusion: the blood request form, the cross-match report, the blood bag label and the patient's wristband. Check whether the papers agree and whether the transfusion can go ahead. Reply with one of these: PAPERS MATCH, STOP or CANNOT READ), reason (text; the reason in one or two sentences). Use null for anything that is not on the page.",
+          "answer": "{\"answer\": \"PAPERS MATCH\", \"reason\": \"All four documents agree: the request form, the compatibility report, the blood bag label, and the wristband all list the same patient (Lalita Chatterjee, UHID EC01.0003166, Orthopaedic Ward, Rh(D) Positive, packed red blood cells, unit C1026 26 014833, expiry 05-Jan-2027), so the transfusion can proceed.\"}",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 5,
+    "file": "case-275-one-page.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "e1": {
+        "answer": "PAPERS MATCH",
+        "reason": "All four documents agree: the requisition form, the compatibility report, the blood bag label, and the wristband all list Parvez Khatun, UHID EC01.0007889, age 78/F, ward ICU, and the bag is Rh(D) Positive with a 'COMPATIBLE' result, so the transfusion can proceed."
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-275-one-page.png",
+      "startedAt": 1798400792480,
+      "endedAt": 1798400796722,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798400792480,
+          "end": 1798400794791,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Ask Patram once",
+          "type": "extract",
+          "start": 1798400794791,
+          "end": 1798400796722,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; this page shows four papers for one blood transfusion: the blood request form, the cross-match report, the blood bag label and the patient's wristband. Check whether the papers agree and whether the transfusion can go ahead. Reply with one of these: PAPERS MATCH, STOP or CANNOT READ), reason (text; the reason in one or two sentences). Use null for anything that is not on the page.",
+          "answer": "{\"answer\": \"PAPERS MATCH\", \"reason\": \"All four documents agree: the requisition form, the compatibility report, the blood bag label, and the wristband all list Parvez Khatun, UHID EC01.0007889, age 78/F, ward ICU, and the bag is Rh(D) Positive with a 'COMPATIBLE' result, so the transfusion can proceed.\"}",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 6,
+    "file": "case-276-one-page.png",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "e1": {
+        "answer": "PAPERS MATCH",
+        "reason": "All four documents agree: the request form, cross-match certificate, bag label, and wristband all list the same patient (MADHURI TRIVEDI, MR00009355, AB POSITIVE, Orthopaedic Ward), the same unit (ETH-26-066576), and the same blood component (Packed Red Blood Cells). The cross-match is marked COMPATIBLE and the bag is Rh (D) POSITIVE, so the transfusion can go ahead."
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: case-276-one-page.png",
+      "startedAt": 1798400793589,
+      "endedAt": 1798400797964,
+      "entries": [
+        {
+          "block": "d1",
+          "title": "Transfusion papers",
+          "type": "document",
+          "start": 1798400793589,
+          "end": 1798400795901,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "e1",
+          "title": "Ask Patram once",
+          "type": "extract",
+          "start": 1798400795901,
+          "end": 1798400797964,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; this page shows four papers for one blood transfusion: the blood request form, the cross-match report, the blood bag label and the patient's wristband. Check whether the papers agree and whether the transfusion can go ahead. Reply with one of these: PAPERS MATCH, STOP or CANNOT READ), reason (text; the reason in one or two sentences). Use null for anything that is not on the page.",
+          "answer": "{\"answer\": \"PAPERS MATCH\", \"reason\": \"All four documents agree: the request form, cross-match certificate, bag label, and wristband all list the same patient (MADHURI TRIVEDI, MR00009355, AB POSITIVE, Orthopaedic Ward), the same unit (ETH-26-066576), and the same blood component (Packed Red Blood Cells). The cross-match is marked COMPATIBLE and the bag is Rh (D) POSITIVE, so the transfusion can go ahead.\"}",
+          "retries": 0
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,26 @@
+.maker { display: grid; grid-template-columns: 400px 1fr; gap: 28px; align-items: start; }
+.maker .card { margin-top: 0; }
+#pack-form { display: grid; gap: 12px; }
+#pack-form label, #pack-form fieldset { display: grid; gap: 4px; font-weight: 600; border: 0; padding: 0; min-width: 0; }
+#pack-form input:not([type="radio"]), #pack-form select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font: 500 16px var(--mono); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#pack-form fieldset { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+#pack-form fieldset label { display: flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 500; }
+.problem { color: var(--stop); font-weight: 600; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+#papers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+#papers figure { margin: 0; }
+#papers figure:last-child { grid-column: 1 / -1; max-width: 640px; }
+#papers canvas { display: block; width: 100%; height: auto; border: 1.5px solid var(--ink); }
+.old { opacity: .35; }
+#answer { margin: 20px 0 0; padding: 14px 20px; border: 2px solid; border-radius: var(--wobbly); }
+#answer b { display: block; font-size: 24px; }
+#reveal { margin-top: 20px; }
+.steps { padding-left: 24px; display: grid; gap: 6px; margin-top: 10px; }
+.back { color: var(--ink); }
+@media (max-width: 1000px) { .maker { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { #papers { grid-template-columns: 1fr; } .maker .card { padding: 18px; } }
+#pack-form input[type="radio"] { width: 20px; height: 20px; min-height: 0; flex: none; margin: 0; }
+#pack-form fieldset label { white-space: nowrap; }
+#pack-form select { font: 500 16px var(--hand); }
