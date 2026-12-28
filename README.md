@@ -6,6 +6,8 @@ Last Check is a no-code workflow that helps the nurse and doctor compare the fou
 
 It runs in the [BharatGen Playground](https://playground.bharatgen.com/vision/studio/build) on Patram 1.5 (Track 1).
 
+**[Watch the demo video (2:32)](https://youtu.be/Pf3nnv2TRIs)**
+
 ![The cross-match report says bag DHH041165. The bag label says DHH014165.](docs/wrong-bag.png)
 
 *Pack 207 from our test. Asked if the four papers match, plain Patram says yes. Last Check says STOP: "This is not the bag on the report. Send it back to the blood bank."*
@@ -24,7 +26,7 @@ It runs in the [BharatGen Playground](https://playground.bharatgen.com/vision/st
 | Results (25) | [RESULTS.md](RESULTS.md), and [score it yourself](#check-the-numbers) without credits |
 | Use of Patram (20) | [How it works](#how-it-works) and the [workflow file](workflow/last-check.workflow.json) |
 | Problem and impact (15) | [The problem](#the-problem) and the [write-up](WRITEUP.md) |
-| Demo and documents (15) | [Try it](#try-it) |
+| Demo and documents (15) | [Demo video](https://youtu.be/Pf3nnv2TRIs), [Try it](#try-it) and the [write-up](WRITEUP.md) |
 | Bonus: clever ways round Patram's problems | [Six problems, six answers](#six-problems-with-patram-and-our-answers) |
 
 ## The problem
