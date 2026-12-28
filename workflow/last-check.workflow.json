@@ -14,7 +14,7 @@
       "onMismatch": "stop",
       "sample": null,
       "fileName": null,
-      "batch": true,
+      "batch": false,
       "onError": {
         "mode": "stop",
         "retries": 3

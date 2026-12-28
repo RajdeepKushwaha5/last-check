@@ -43,9 +43,10 @@ Asking an AI model "do these papers match?" does not solve it. Plain Patram pass
 
 1. Sign in to the [Playground](https://playground.bharatgen.com/vision/studio/build) and open **Build your own workflow**.
 2. Press **Import** and choose `workflow/last-check.workflow.json`.
-3. Under **Transfusion papers**, press **Add files** and choose the PDF.
-4. Press **Run**. A pack costs 25 to 45 credits.
-5. Read **Last Check says** and **What to do next**.
+3. Under **Transfusion papers**, press **Upload** and choose the PDF.
+4. Press **Run it live**. A pack costs 25 to 45 credits.
+5. The run stops at **Nurse and doctor decide**. Scroll down the yellow panel to **Verdict** and **Next**, which says what to do.
+6. Press **Stop here** or **Approve and go on**. The decision is yours.
 
 | Answer | When |
 |---|---|
@@ -108,6 +109,8 @@ The 56-pack score belongs to version 11. Version 13 is the one to use: it fixes 
 | [last-check.workflow.json](workflow/last-check.workflow.json) (version 13) | Test your own papers |
 | [last-check-v11-frozen.workflow.json](workflow/last-check-v11-frozen.workflow.json) | Repeat the 56-pack score, with `samples/final-packs/` |
 | [plain-patram.workflow.json](workflow/plain-patram.workflow.json) | Repeat the plain Patram score, with `samples/plain-baseline-pages/` |
+
+The last two take many files at once and show a short table. Press **Download JSON** there to get the full answers, which the scoring scripts read.
 
 ### Check the numbers
 

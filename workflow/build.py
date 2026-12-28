@@ -459,11 +459,11 @@ def checks() -> Block:
     }
 
 
-def workflow() -> dict[str, Any]:
+def workflow(many_files: bool = False) -> dict[str, Any]:
     pack = {
         "id": "d1", "title": "Transfusion papers", "after": [], "type": "document",
         "expected": "one file: request form, cross-match report, bag label, wristband, in that order",
-        "verify": False, "onMismatch": "stop", "sample": None, "fileName": None, "batch": True,
+        "verify": False, "onMismatch": "stop", "sample": None, "fileName": None, "batch": many_files,
         "onError": {"mode": "stop", "retries": RETRIES},
     }
     review = {

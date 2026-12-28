@@ -31,7 +31,7 @@ STRONG_FIELDS = (("answer", RULES_ANSWER), ("reason", "the reason in one or two 
 
 
 def plain(name: str, fields: tuple[tuple[str, str], ...]) -> dict:
-    pack = workflow()["blocks"][0]
+    pack = workflow(many_files=True)["blocks"][0]
     ask = {
         "id": "e1", "title": "Ask Patram once", "after": ["d1"], "type": "extract", "doc": "d1",
         "pages": {"mode": "all", "list": ""},
